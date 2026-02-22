@@ -140,4 +140,78 @@ class NumpyBackend(ComputeBackend):
                          lig_coeffs, rec_genes, rec_groups, rec_coeffs,
                          M=100, fdr=0.05, method=None, K=0.5,
                          mean_method=None):
-        raise NotImplementedError("Will be implemented in Task 8")
+        from neuronchat._utils import bh_fdr_filter
+
+        # Compute observed probability matrix
+        obs = self.cal_prob_mtx(
+            df, sender, receiver, lig_genes, lig_groups, lig_coeffs,
+            rec_genes, rec_groups, rec_coeffs, method, K, mean_method,
+        )
+        prob_mtx = obs["prob_mtx"]
+
+        # FC: max(range(lig), range(rec))
+        fc_lig = obs["ligand_score"].max() - obs["ligand_score"].min()
+        fc_rec = obs["receptor_score"].max() - obs["receptor_score"].min()
+        fc = max(fc_lig, fc_rec)
+
+        # Skip permutation if M=0 or all zeros
+        if M == 0 or prob_mtx.max() == 0:
+            return {
+                "net": prob_mtx.copy(),
+                "pvalue": np.full_like(prob_mtx, np.nan),
+                "net0": prob_mtx.copy(),
+                "FC": fc,
+                "info": prob_mtx.sum(),
+                "ligand_abundance": obs["ligand_score"],
+                "target_abundance": obs["receptor_score"],
+            }
+
+        n_sender = len(sender)
+        n_receiver = len(receiver)
+        count = np.zeros((n_sender, n_receiver), dtype=np.float64)
+        early_stop_threshold = fdr * M
+
+        # Precompute sender/receiver cell masks
+        original_labels = df["cell_subclass"].values.copy()
+        sender_mask = np.isin(original_labels, sender)
+        receiver_mask = np.isin(original_labels, receiver)
+
+        # Track which cell pairs are still "alive" (not early-stopped)
+        alive = np.ones((n_sender, n_receiver), dtype=bool)
+
+        for j in range(M):
+            df_j = df.copy()
+            labels_j = original_labels.copy()
+
+            # Shuffle sender labels among sender cells
+            sender_labels = labels_j[sender_mask]
+            labels_j[sender_mask] = np.random.permutation(sender_labels)
+
+            # Shuffle receiver labels among receiver cells
+            receiver_labels = labels_j[receiver_mask]
+            labels_j[receiver_mask] = np.random.permutation(receiver_labels)
+
+            df_j["cell_subclass"] = labels_j
+
+            perm_result = self.cal_prob_mtx(
+                df_j, sender, receiver, lig_genes, lig_groups, lig_coeffs,
+                rec_genes, rec_groups, rec_coeffs, method, K, mean_method,
+            )
+            exceeds = (perm_result["prob_mtx"] > prob_mtx).astype(np.float64)
+            count += exceeds * alive
+
+            # Sequential rejection: mark pairs where count > fdr * M
+            alive &= count <= early_stop_threshold
+
+        pvalue = count / M
+        net = bh_fdr_filter(prob_mtx, pvalue, fdr)
+
+        return {
+            "net": net,
+            "pvalue": pvalue,
+            "net0": prob_mtx,
+            "FC": fc,
+            "info": net.sum(),
+            "ligand_abundance": obs["ligand_score"],
+            "target_abundance": obs["receptor_score"],
+        }
