@@ -1,89 +1,84 @@
+# NeuronChat (Python)
 
-# NeuronChat
+Python port of [NeuronChat](https://github.com/Wei-BioMath/NeuronChat) (Zhao et al., *Nat Commun*, 2023) — inference of neural-specific cell-cell communication from single-cell transcriptomics.
 
-<!-- badges: start -->
-<!-- badges: end -->
-
-The goal of NeuronChat is to infer, visualize and analyze neural-specific cell-cell communication from single cell transcriptomics or spatially resolved transcriptomics data. 
+This port covers the core computational pipeline (`create_neuronchat`, `run_neuronchat`, `net_aggregation`, `update_interaction_db`). Visualization functions are not included.
 
 ## Installation
 
-You can install the latest version of NeuronChat like so:
+```bash
+pip install -e .
 
-``` r
-devtools::install_github("Wei-BioMath/NeuronChat")
-```
-The time required for installation depends on pre-installed dependencies and the typical time is within 10 mins. Dependencies of NeuronChat package can be automatically installed when installing NeuronChat pacakge (When encountering any issues, please see the `Troubleshooting` section below).
+# With GPU support (PyTorch/CUDA):
+pip install -e ".[gpu]"
 
-## Usage & Tutorial 
-### Basic usage of NeuronChat
-``` r
-library(NeuronChat)
-# creat NeuronChat object 
-x <- createNeuronChat(normalized_count_mtx,DB='mouse',group.by = cell_group_vector) # use DB='human' for human data
-# calculation of communication networks  
-x <- run_NeuronChat(x,M=100)
-# aggregating networks over interaction pairs
-net_aggregated_x <- net_aggregation(x@net,method = 'weight')
-# visualization
-netVisual_circle_neuron(net_aggregated_x)
-```
-### Full tutorials
-A set of tutorials of NeuronChat are as follows:
-
-- [Inference, visualization and analysis of neural-specific communication network](https://htmlpreview.github.io/?https://github.com/Wei-BioMath/NeuronChat/blob/main/vignettes/NeuronChat-Tutorial.html)
-- [Comparative analysis of multiple datasets](https://htmlpreview.github.io/?https://github.com/Wei-BioMath/NeuronChat/blob/main/vignettes/comparison.html)
-- [Analysis of spatial datasets & calculation of spatially constrained communication network](https://htmlpreview.github.io/?https://github.com/Wei-BioMath/NeuronChat/blob/main/vignettes/Spatial_analysis.html)
-- [Update the NeuronChat interaction database](https://htmlpreview.github.io/?https://github.com/Wei-BioMath/NeuronChat/blob/main/vignettes/Update_NeuronChat_database.html)
-
-These tutorials can also be found in the [vignettes directory of the repo](https://github.com/Wei-BioMath/NeuronChat/tree/main/vignettes)
-
-See also the [repository](https://github.com/Wei-BioMath/NeuronChatAnalysis2022) for more details about repoducing the figures and results in the related study [(Zhao et al., _Nat_ _Commun._, 2023)](https://doi.org/10.1038/s41467-023-36800-w)
-
-### How to cite?
-Zhao, W., Johnston, K.G., Ren, H. et al. Inferring neuron-neuron communications from single-cell transcriptomics through NeuronChat. _Nat Commun_ 14, 1128 (2023). [https://doi.org/10.1038/s41467-023-36800-w](https://doi.org/10.1038/s41467-023-36800-w)
-
-## System Requirements
-
-### Hardware requirements
-
-NeuronChat requires a  standard computer and enough memory is recommended to handle large single-cell transcriptomic datasets. 
-
-### Software requirements
-
-####  ** Operating System Requirements
-
-The package has been tested on the following systems: 
-
-``` r
-macOS Big Sur, Version 11.5.1  
-Windows 10 Pro, version 1909  
+# With dev dependencies (pytest, pyreadr):
+pip install -e ".[dev]"
 ```
 
-#### ** R Dependencies (tested and recommended)
+Requires Python >= 3.12.
 
-``` r
-R >= 4.1.0  
-dplyr >= 1.0.9
-data.table >= 1.14.2  
-CellChat >= 1.1.3  
-Seurat >= 4.1.0  
-SeuratObject >= 4.1.0  
-NMF >= 0.23.0  
-igraph >= 1.3.4  
-ggplot2 >= 3.3.6  
-ComplexHeatmap >= 2.8.0  
-circlize >= 0.4.14      
-ggalluvial >= 0.12.3  
+## Quick Start
+
+```python
+import anndata
+from neuronchat import create_neuronchat, run_neuronchat, net_aggregation
+
+# Load your single-cell data
+adata = anndata.read_h5ad("your_data.h5ad")
+
+# Create NeuronChat object (uses bundled mouse interaction database)
+obj = create_neuronchat(adata, db="mouse", group_by="cell_type")
+
+# Run communication inference with permutation testing
+obj = run_neuronchat(obj, M=100, n_jobs=4)
+
+# Aggregate networks across interaction pairs
+agg = net_aggregation(obj.net, method="weight")
 ```
 
-##  Troubleshooting 
-Here are some instructions in case users might encounter issues during installation: 
+## API Reference
 
-- Install [CellChat](https://github.com/sqjin/CellChat) using `devtools::install_github("sqjin/CellChat")`. See also the `Installation of other dependencies
-` in the [README](https://github.com/sqjin/CellChat) of CellChat for any other issues (including `NMF` package installation). 
-- Install [ComplexHeatmap](https://github.com/jokergoo/ComplexHeatmap) using `devtools::install_github("jokergoo/ComplexHeatmap")`. 
-- Install [circlize](https://github.com/jokergoo/circlize) using `devtools::install_github("jokergoo/circlize")`. 
-- Please see the instructions for installation of `Seurat` or `SeuratObject` via the link [Seurat](https://satijalab.org/seurat/articles/install.html) or [SeuratObject](https://github.com/mojaveazure/seurat-object).
-  
- 
+### `create_neuronchat(adata, db="mouse", group_by="cell_type", layer=None)`
+
+Creates a `NeuronChat` object from an AnnData object.
+
+- **adata** — `anndata.AnnData` with genes in `var_names` and cell groups in `obs`
+- **db** — `"mouse"`, `"human"`, or a custom `dict` of `InteractionEntry` objects
+- **group_by** — column in `adata.obs` for cell group labels
+- **layer** — `None` for `adata.X`, or a key in `adata.layers`
+
+### `run_neuronchat(obj, M=100, fdr=0.05, method=None, K=0.5, sender=None, receiver=None, strict=1, n_jobs=4, device="cpu", mean_method=None)`
+
+Runs communication inference for all interactions in the database.
+
+- **M** — number of permutations (0 skips permutation testing)
+- **fdr** — false discovery rate threshold for BH correction
+- **method** — `None` (default stoichiometric), `"CellChat"`, or `"CellPhoneDB"`
+- **sender/receiver** — subsets of cell groups (default: all groups)
+- **n_jobs** — CPU parallelism across interactions (ignored when `device="cuda"`)
+- **device** — `"cpu"` or `"cuda"` for GPU-accelerated permutation testing
+
+### `net_aggregation(net, method="weight", cut_off=0.05)`
+
+Aggregates per-interaction networks into a single summary matrix.
+
+Methods: `"weight"`, `"count"`, `"weighted_count"`, `"weighted_count2"`, `"weight_threshold"`
+
+### `update_interaction_db(db, name, lig_contributor, receptor_subunit, ...)`
+
+Adds a custom interaction entry to the database.
+
+### `merge_neuronchat(objects, names=None, merge_data=False, cell_prefix=False)`
+
+Merges multiple `NeuronChat` objects for comparative analysis.
+
+## Interaction Databases
+
+Bundled databases for mouse (183 interactions) and human (190 interactions) are included as JSON. These were converted from the original R package `.rda` files using `scripts/convert_rda_to_json.py`.
+
+## Dependencies
+
+**Required:** numpy, scipy, pandas, anndata, joblib
+
+**Optional:** torch (GPU backend)
