@@ -1,0 +1,1832 @@
+{
+  "Vip_Vipr1": {
+    "lig_contributor": ["Vip"],
+    "receptor_subunit": ["Vipr1"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Vip_Vipr2": {
+    "lig_contributor": ["Vip"],
+    "receptor_subunit": ["Vipr2"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Npy_Npy1r": {
+    "lig_contributor": ["Npy"],
+    "receptor_subunit": ["Npy1r"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Npy_Npy2r": {
+    "lig_contributor": ["Npy"],
+    "receptor_subunit": ["Npy2r"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Npy_Npy5r": {
+    "lig_contributor": ["Npy"],
+    "receptor_subunit": ["Npy5r"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Sst_Sstr1": {
+    "lig_contributor": ["Sst"],
+    "receptor_subunit": ["Sstr1"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Sst_Sstr2": {
+    "lig_contributor": ["Sst"],
+    "receptor_subunit": ["Sstr2"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Sst_Sstr3": {
+    "lig_contributor": ["Sst"],
+    "receptor_subunit": ["Sstr3"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Sst_Sstr4": {
+    "lig_contributor": ["Sst"],
+    "receptor_subunit": ["Sstr4"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Penk_Oprd1": {
+    "lig_contributor": ["Penk"],
+    "receptor_subunit": ["Oprd1"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Penk_Oprm1": {
+    "lig_contributor": ["Penk"],
+    "receptor_subunit": ["Oprm1"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Tac2_Tacr3": {
+    "lig_contributor": ["Tac2"],
+    "receptor_subunit": ["Tacr3"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Cck_Cckbr": {
+    "lig_contributor": ["Cck"],
+    "receptor_subunit": ["Cckbr"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Crh_Crhr1": {
+    "lig_contributor": ["Crh"],
+    "receptor_subunit": ["Crhr1"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Crh_Crhr2": {
+    "lig_contributor": ["Crh"],
+    "receptor_subunit": ["Crhr2"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Tac1_Tacr1": {
+    "lig_contributor": ["Tac1"],
+    "receptor_subunit": ["Tacr1"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Pdyn_Oprd1": {
+    "lig_contributor": ["Pdyn"],
+    "receptor_subunit": ["Oprd1"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Pdyn_Oprk1": {
+    "lig_contributor": ["Pdyn"],
+    "receptor_subunit": ["Oprk1"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Pdyn_Oprm1": {
+    "lig_contributor": ["Pdyn"],
+    "receptor_subunit": ["Oprm1"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Cort_Sstr1": {
+    "lig_contributor": ["Cort"],
+    "receptor_subunit": ["Sstr1"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Cort_Sstr2": {
+    "lig_contributor": ["Cort"],
+    "receptor_subunit": ["Sstr2"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Cort_Sstr3": {
+    "lig_contributor": ["Cort"],
+    "receptor_subunit": ["Sstr3"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Cort_Sstr4": {
+    "lig_contributor": ["Cort"],
+    "receptor_subunit": ["Sstr4"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Pthlh_Pth1r": {
+    "lig_contributor": ["Pthlh"],
+    "receptor_subunit": ["Pth1r"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Pnoc_Oprl1": {
+    "lig_contributor": ["Pnoc"],
+    "receptor_subunit": ["Oprl1"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Adcyap1_Adcyap1r1": {
+    "lig_contributor": ["Adcyap1"],
+    "receptor_subunit": ["Adcyap1r1"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Adcyap1_Vipr1": {
+    "lig_contributor": ["Adcyap1"],
+    "receptor_subunit": ["Vipr1"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Adcyap1_Vipr2": {
+    "lig_contributor": ["Adcyap1"],
+    "receptor_subunit": ["Vipr2"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Trh_Trhr": {
+    "lig_contributor": ["Trh"],
+    "receptor_subunit": ["Trhr"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Trh_Trhr2": {
+    "lig_contributor": ["Trh"],
+    "receptor_subunit": ["Trhr2"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Grp_Grpr": {
+    "lig_contributor": ["Grp"],
+    "receptor_subunit": ["Grpr"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Nmb_Nmbr": {
+    "lig_contributor": ["Nmb"],
+    "receptor_subunit": ["Nmbr"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Nts_Ntsr1": {
+    "lig_contributor": ["Nts"],
+    "receptor_subunit": ["Ntsr1"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Nts_Ntsr2": {
+    "lig_contributor": ["Nts"],
+    "receptor_subunit": ["Ntsr2"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Rln1_Rxfp1": {
+    "lig_contributor": ["Rln1"],
+    "receptor_subunit": ["Rxfp1"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Rln1_Rxfp2": {
+    "lig_contributor": ["Rln1"],
+    "receptor_subunit": ["Rxfp2"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Rln1_Rxfp3": {
+    "lig_contributor": ["Rln1"],
+    "receptor_subunit": ["Rxfp3"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neuropeptide"]
+  },
+  "Glu_Grin1": {
+    "lig_contributor": ["Gls", "Slc17a6", "Slc17a7", "Slc17a8"],
+    "receptor_subunit": ["Grin1"],
+    "lig_contributor_group": [1, 2, 2, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Glu_Grin2a": {
+    "lig_contributor": ["Gls", "Slc17a6", "Slc17a7", "Slc17a8"],
+    "receptor_subunit": ["Grin2a"],
+    "lig_contributor_group": [1, 2, 2, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Glu_Grin2b": {
+    "lig_contributor": ["Gls", "Slc17a6", "Slc17a7", "Slc17a8"],
+    "receptor_subunit": ["Grin2b"],
+    "lig_contributor_group": [1, 2, 2, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Glu_Grin2c": {
+    "lig_contributor": ["Gls", "Slc17a6", "Slc17a7", "Slc17a8"],
+    "receptor_subunit": ["Grin2c"],
+    "lig_contributor_group": [1, 2, 2, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Glu_Grin2d": {
+    "lig_contributor": ["Gls", "Slc17a6", "Slc17a7", "Slc17a8"],
+    "receptor_subunit": ["Grin2d"],
+    "lig_contributor_group": [1, 2, 2, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Glu_Grin3a": {
+    "lig_contributor": ["Gls", "Slc17a6", "Slc17a7", "Slc17a8"],
+    "receptor_subunit": ["Grin3a"],
+    "lig_contributor_group": [1, 2, 2, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Glu_Grin3b": {
+    "lig_contributor": ["Gls", "Slc17a6", "Slc17a7", "Slc17a8"],
+    "receptor_subunit": ["Grin3b"],
+    "lig_contributor_group": [1, 2, 2, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Glu_Gria1": {
+    "lig_contributor": ["Gls", "Slc17a6", "Slc17a7", "Slc17a8"],
+    "receptor_subunit": ["Gria1"],
+    "lig_contributor_group": [1, 2, 2, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Glu_Gria2": {
+    "lig_contributor": ["Gls", "Slc17a6", "Slc17a7", "Slc17a8"],
+    "receptor_subunit": ["Gria2"],
+    "lig_contributor_group": [1, 2, 2, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Glu_Gria3": {
+    "lig_contributor": ["Gls", "Slc17a6", "Slc17a7", "Slc17a8"],
+    "receptor_subunit": ["Gria3"],
+    "lig_contributor_group": [1, 2, 2, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Glu_Gria4": {
+    "lig_contributor": ["Gls", "Slc17a6", "Slc17a7", "Slc17a8"],
+    "receptor_subunit": ["Gria4"],
+    "lig_contributor_group": [1, 2, 2, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Glu_Grik1": {
+    "lig_contributor": ["Gls", "Slc17a6", "Slc17a7", "Slc17a8"],
+    "receptor_subunit": ["Grik1"],
+    "lig_contributor_group": [1, 2, 2, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Glu_Grik2": {
+    "lig_contributor": ["Gls", "Slc17a6", "Slc17a7", "Slc17a8"],
+    "receptor_subunit": ["Grik2"],
+    "lig_contributor_group": [1, 2, 2, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Glu_Grik3": {
+    "lig_contributor": ["Gls", "Slc17a6", "Slc17a7", "Slc17a8"],
+    "receptor_subunit": ["Grik3"],
+    "lig_contributor_group": [1, 2, 2, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Glu_Grik4": {
+    "lig_contributor": ["Gls", "Slc17a6", "Slc17a7", "Slc17a8"],
+    "receptor_subunit": ["Grik4"],
+    "lig_contributor_group": [1, 2, 2, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Glu_Grik5": {
+    "lig_contributor": ["Gls", "Slc17a6", "Slc17a7", "Slc17a8"],
+    "receptor_subunit": ["Grik5"],
+    "lig_contributor_group": [1, 2, 2, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Glu_Grm1": {
+    "lig_contributor": ["Gls", "Slc17a6", "Slc17a7", "Slc17a8"],
+    "receptor_subunit": ["Grm1"],
+    "lig_contributor_group": [1, 2, 2, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Glu_Grm5": {
+    "lig_contributor": ["Gls", "Slc17a6", "Slc17a7", "Slc17a8"],
+    "receptor_subunit": ["Grm5"],
+    "lig_contributor_group": [1, 2, 2, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Glu_Grm4": {
+    "lig_contributor": ["Gls", "Slc17a6", "Slc17a7", "Slc17a8"],
+    "receptor_subunit": ["Grm4"],
+    "lig_contributor_group": [1, 2, 2, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Glu_Grm6": {
+    "lig_contributor": ["Gls", "Slc17a6", "Slc17a7", "Slc17a8"],
+    "receptor_subunit": ["Grm6"],
+    "lig_contributor_group": [1, 2, 2, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Glu_Grm7": {
+    "lig_contributor": ["Gls", "Slc17a6", "Slc17a7", "Slc17a8"],
+    "receptor_subunit": ["Grm7"],
+    "lig_contributor_group": [1, 2, 2, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Glu_Grm8": {
+    "lig_contributor": ["Gls", "Slc17a6", "Slc17a7", "Slc17a8"],
+    "receptor_subunit": ["Grm8"],
+    "lig_contributor_group": [1, 2, 2, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Glu_Grm2": {
+    "lig_contributor": ["Gls", "Slc17a6", "Slc17a7", "Slc17a8"],
+    "receptor_subunit": ["Grm2"],
+    "lig_contributor_group": [1, 2, 2, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Glu_Grm3": {
+    "lig_contributor": ["Gls", "Slc17a6", "Slc17a7", "Slc17a8"],
+    "receptor_subunit": ["Grm3"],
+    "lig_contributor_group": [1, 2, 2, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Nrxn1_Nlgn1": {
+    "lig_contributor": ["Nrxn1"],
+    "receptor_subunit": ["Nlgn1"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Synaptic adhesion molecule"]
+  },
+  "Nrxn2_Nlgn2": {
+    "lig_contributor": ["Nrxn2"],
+    "receptor_subunit": ["Nlgn2"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Synaptic adhesion molecule"]
+  },
+  "Nrxn3_Nlgn3": {
+    "lig_contributor": ["Nrxn3"],
+    "receptor_subunit": ["Nlgn3"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Synaptic adhesion molecule"]
+  },
+  "GABA_Gabra1": {
+    "lig_contributor": ["Gad1", "Gad2", "Slc32a1"],
+    "receptor_subunit": ["Gabra1"],
+    "lig_contributor_group": [1, 1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "GABA_Gabra2": {
+    "lig_contributor": ["Gad1", "Gad2", "Slc32a1"],
+    "receptor_subunit": ["Gabra2"],
+    "lig_contributor_group": [1, 1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "GABA_Gabra3": {
+    "lig_contributor": ["Gad1", "Gad2", "Slc32a1"],
+    "receptor_subunit": ["Gabra3"],
+    "lig_contributor_group": [1, 1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "GABA_Gabra4": {
+    "lig_contributor": ["Gad1", "Gad2", "Slc32a1"],
+    "receptor_subunit": ["Gabra4"],
+    "lig_contributor_group": [1, 1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "GABA_Gabra5": {
+    "lig_contributor": ["Gad1", "Gad2", "Slc32a1"],
+    "receptor_subunit": ["Gabra5"],
+    "lig_contributor_group": [1, 1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "GABA_Gabra6": {
+    "lig_contributor": ["Gad1", "Gad2", "Slc32a1"],
+    "receptor_subunit": ["Gabra6"],
+    "lig_contributor_group": [1, 1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "GABA_Gabrb1": {
+    "lig_contributor": ["Gad1", "Gad2", "Slc32a1"],
+    "receptor_subunit": ["Gabrb1"],
+    "lig_contributor_group": [1, 1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "GABA_Gabrb2": {
+    "lig_contributor": ["Gad1", "Gad2", "Slc32a1"],
+    "receptor_subunit": ["Gabrb2"],
+    "lig_contributor_group": [1, 1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "GABA_Gabrb3": {
+    "lig_contributor": ["Gad1", "Gad2", "Slc32a1"],
+    "receptor_subunit": ["Gabrb3"],
+    "lig_contributor_group": [1, 1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "GABA_Gabrg1": {
+    "lig_contributor": ["Gad1", "Gad2", "Slc32a1"],
+    "receptor_subunit": ["Gabrg1"],
+    "lig_contributor_group": [1, 1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "GABA_Gabrg2": {
+    "lig_contributor": ["Gad1", "Gad2", "Slc32a1"],
+    "receptor_subunit": ["Gabrg2"],
+    "lig_contributor_group": [1, 1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "GABA_Gabrg3": {
+    "lig_contributor": ["Gad1", "Gad2", "Slc32a1"],
+    "receptor_subunit": ["Gabrg3"],
+    "lig_contributor_group": [1, 1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "GABA_Gabbr1": {
+    "lig_contributor": ["Gad1", "Gad2", "Slc32a1"],
+    "receptor_subunit": ["Gabbr1"],
+    "lig_contributor_group": [1, 1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "GABA_Gabbr2": {
+    "lig_contributor": ["Gad1", "Gad2", "Slc32a1"],
+    "receptor_subunit": ["Gabbr2"],
+    "lig_contributor_group": [1, 1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Gja1_Gja1": {
+    "lig_contributor": ["Gja1"],
+    "receptor_subunit": ["Gja1"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Gap junction protein"]
+  },
+  "Gja3_Gja3": {
+    "lig_contributor": ["Gja3"],
+    "receptor_subunit": ["Gja3"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Gap junction protein"]
+  },
+  "Gja4_Gja4": {
+    "lig_contributor": ["Gja4"],
+    "receptor_subunit": ["Gja4"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Gap junction protein"]
+  },
+  "Gja5_Gja5": {
+    "lig_contributor": ["Gja5"],
+    "receptor_subunit": ["Gja5"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Gap junction protein"]
+  },
+  "Gja6_Gja6": {
+    "lig_contributor": ["Gja6"],
+    "receptor_subunit": ["Gja6"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Gap junction protein"]
+  },
+  "Gja8_Gja8": {
+    "lig_contributor": ["Gja8"],
+    "receptor_subunit": ["Gja8"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Gap junction protein"]
+  },
+  "Gja10_Gja10": {
+    "lig_contributor": ["Gja10"],
+    "receptor_subunit": ["Gja10"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Gap junction protein"]
+  },
+  "Gjb1_Gjb1": {
+    "lig_contributor": ["Gjb1"],
+    "receptor_subunit": ["Gjb1"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Gap junction protein"]
+  },
+  "Gjb2_Gjb2": {
+    "lig_contributor": ["Gjb2"],
+    "receptor_subunit": ["Gjb2"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Gap junction protein"]
+  },
+  "Gjb3_Gjb3": {
+    "lig_contributor": ["Gjb3"],
+    "receptor_subunit": ["Gjb3"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Gap junction protein"]
+  },
+  "Gjb4_Gjb4": {
+    "lig_contributor": ["Gjb4"],
+    "receptor_subunit": ["Gjb4"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Gap junction protein"]
+  },
+  "Gjb5_Gjb5": {
+    "lig_contributor": ["Gjb5"],
+    "receptor_subunit": ["Gjb5"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Gap junction protein"]
+  },
+  "Gjb6_Gjb6": {
+    "lig_contributor": ["Gjb6"],
+    "receptor_subunit": ["Gjb6"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Gap junction protein"]
+  },
+  "Gjc1_Gjc1": {
+    "lig_contributor": ["Gjc1"],
+    "receptor_subunit": ["Gjc1"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Gap junction protein"]
+  },
+  "Gjc2_Gjc2": {
+    "lig_contributor": ["Gjc2"],
+    "receptor_subunit": ["Gjc2"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Gap junction protein"]
+  },
+  "Gjc3_Gjc3": {
+    "lig_contributor": ["Gjc3"],
+    "receptor_subunit": ["Gjc3"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Gap junction protein"]
+  },
+  "Gjd2_Gjd2": {
+    "lig_contributor": ["Gjd2"],
+    "receptor_subunit": ["Gjd2"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Gap junction protein"]
+  },
+  "Gjd3_Gjd3": {
+    "lig_contributor": ["Gjd3"],
+    "receptor_subunit": ["Gjd3"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Gap junction protein"]
+  },
+  "Gjd4_Gjd4": {
+    "lig_contributor": ["Gjd4"],
+    "receptor_subunit": ["Gjd4"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Gap junction protein"]
+  },
+  "Gje1_Gje1": {
+    "lig_contributor": ["Gje1"],
+    "receptor_subunit": ["Gje1"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Gap junction protein"]
+  },
+  "Ach_Chrna1": {
+    "lig_contributor": ["Chat", "Slc18a3"],
+    "receptor_subunit": ["Chrna1"],
+    "lig_contributor_group": [1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Ach_Chrna2": {
+    "lig_contributor": ["Chat", "Slc18a3"],
+    "receptor_subunit": ["Chrna2"],
+    "lig_contributor_group": [1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Ach_Chrna3": {
+    "lig_contributor": ["Chat", "Slc18a3"],
+    "receptor_subunit": ["Chrna3"],
+    "lig_contributor_group": [1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Ach_Chrna4": {
+    "lig_contributor": ["Chat", "Slc18a3"],
+    "receptor_subunit": ["Chrna4"],
+    "lig_contributor_group": [1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Ach_Chrna5": {
+    "lig_contributor": ["Chat", "Slc18a3"],
+    "receptor_subunit": ["Chrna5"],
+    "lig_contributor_group": [1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Ach_Chrna6": {
+    "lig_contributor": ["Chat", "Slc18a3"],
+    "receptor_subunit": ["Chrna6"],
+    "lig_contributor_group": [1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Ach_Chrna7": {
+    "lig_contributor": ["Chat", "Slc18a3"],
+    "receptor_subunit": ["Chrna7"],
+    "lig_contributor_group": [1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Ach_Chrna9": {
+    "lig_contributor": ["Chat", "Slc18a3"],
+    "receptor_subunit": ["Chrna9"],
+    "lig_contributor_group": [1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Ach_Chrna10": {
+    "lig_contributor": ["Chat", "Slc18a3"],
+    "receptor_subunit": ["Chrna10"],
+    "lig_contributor_group": [1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Ach_Chrnb1": {
+    "lig_contributor": ["Chat", "Slc18a3"],
+    "receptor_subunit": ["Chrnb1"],
+    "lig_contributor_group": [1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Ach_Chrnb2": {
+    "lig_contributor": ["Chat", "Slc18a3"],
+    "receptor_subunit": ["Chrnb2"],
+    "lig_contributor_group": [1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Ach_Chrnb3": {
+    "lig_contributor": ["Chat", "Slc18a3"],
+    "receptor_subunit": ["Chrnb3"],
+    "lig_contributor_group": [1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Ach_Chrnb4": {
+    "lig_contributor": ["Chat", "Slc18a3"],
+    "receptor_subunit": ["Chrnb4"],
+    "lig_contributor_group": [1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Ach_Chrnd": {
+    "lig_contributor": ["Chat", "Slc18a3"],
+    "receptor_subunit": ["Chrnd"],
+    "lig_contributor_group": [1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Ach_Chrne": {
+    "lig_contributor": ["Chat", "Slc18a3"],
+    "receptor_subunit": ["Chrne"],
+    "lig_contributor_group": [1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Ach_Chrng": {
+    "lig_contributor": ["Chat", "Slc18a3"],
+    "receptor_subunit": ["Chrng"],
+    "lig_contributor_group": [1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Ach_Chrm1": {
+    "lig_contributor": ["Chat", "Slc18a3"],
+    "receptor_subunit": ["Chrm1"],
+    "lig_contributor_group": [1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Ach_Chrm2": {
+    "lig_contributor": ["Chat", "Slc18a3"],
+    "receptor_subunit": ["Chrm2"],
+    "lig_contributor_group": [1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Ach_Chrm3": {
+    "lig_contributor": ["Chat", "Slc18a3"],
+    "receptor_subunit": ["Chrm3"],
+    "lig_contributor_group": [1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Ach_Chrm4": {
+    "lig_contributor": ["Chat", "Slc18a3"],
+    "receptor_subunit": ["Chrm4"],
+    "lig_contributor_group": [1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Ach_Chrm5": {
+    "lig_contributor": ["Chat", "Slc18a3"],
+    "receptor_subunit": ["Chrm5"],
+    "lig_contributor_group": [1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Ach_Ache": {
+    "lig_contributor": ["Chat", "Slc18a3"],
+    "receptor_subunit": ["Ache"],
+    "lig_contributor_group": [1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand degradation"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Gly_Glra1": {
+    "lig_contributor": ["Shmt1", "Shmt2", "Slc32a1"],
+    "receptor_subunit": ["Glra1"],
+    "lig_contributor_group": [1, 1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Gly_Glra2": {
+    "lig_contributor": ["Shmt1", "Shmt2", "Slc32a1"],
+    "receptor_subunit": ["Glra2"],
+    "lig_contributor_group": [1, 1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Gly_Glra3": {
+    "lig_contributor": ["Shmt1", "Shmt2", "Slc32a1"],
+    "receptor_subunit": ["Glra3"],
+    "lig_contributor_group": [1, 1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Gly_Glra4": {
+    "lig_contributor": ["Shmt1", "Shmt2", "Slc32a1"],
+    "receptor_subunit": ["Glra4"],
+    "lig_contributor_group": [1, 1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Gly_Glrb": {
+    "lig_contributor": ["Shmt1", "Shmt2", "Slc32a1"],
+    "receptor_subunit": ["Glrb"],
+    "lig_contributor_group": [1, 1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Gly_Slc6a9": {
+    "lig_contributor": ["Shmt1", "Shmt2", "Slc32a1"],
+    "receptor_subunit": ["Slc6a9"],
+    "lig_contributor_group": [1, 1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand uptake"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Gly_Slc6a5": {
+    "lig_contributor": ["Shmt1", "Shmt2", "Slc32a1"],
+    "receptor_subunit": ["Slc6a5"],
+    "lig_contributor_group": [1, 1, 2],
+    "lig_contributor_coeff": [1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand uptake"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "5HT_Htr1a": {
+    "lig_contributor": ["Tph1", "Tph2", "Ddc", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Htr1a"],
+    "lig_contributor_group": [1, 1, 2, 3, 3],
+    "lig_contributor_coeff": [1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "5HT_Htr1b": {
+    "lig_contributor": ["Tph1", "Tph2", "Ddc", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Htr1b"],
+    "lig_contributor_group": [1, 1, 2, 3, 3],
+    "lig_contributor_coeff": [1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "5HT_Htr1d": {
+    "lig_contributor": ["Tph1", "Tph2", "Ddc", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Htr1d"],
+    "lig_contributor_group": [1, 1, 2, 3, 3],
+    "lig_contributor_coeff": [1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "5HT_Htr1e": {
+    "lig_contributor": ["Tph1", "Tph2", "Ddc", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Htr1e"],
+    "lig_contributor_group": [1, 1, 2, 3, 3],
+    "lig_contributor_coeff": [1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "5HT_Htr1f": {
+    "lig_contributor": ["Tph1", "Tph2", "Ddc", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Htr1f"],
+    "lig_contributor_group": [1, 1, 2, 3, 3],
+    "lig_contributor_coeff": [1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "5HT_Htr2a": {
+    "lig_contributor": ["Tph1", "Tph2", "Ddc", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Htr2a"],
+    "lig_contributor_group": [1, 1, 2, 3, 3],
+    "lig_contributor_coeff": [1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "5HT_Htr2b": {
+    "lig_contributor": ["Tph1", "Tph2", "Ddc", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Htr2b"],
+    "lig_contributor_group": [1, 1, 2, 3, 3],
+    "lig_contributor_coeff": [1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "5HT_Htr2c": {
+    "lig_contributor": ["Tph1", "Tph2", "Ddc", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Htr2c"],
+    "lig_contributor_group": [1, 1, 2, 3, 3],
+    "lig_contributor_coeff": [1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "5HT_Htr3a": {
+    "lig_contributor": ["Tph1", "Tph2", "Ddc", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Htr3a"],
+    "lig_contributor_group": [1, 1, 2, 3, 3],
+    "lig_contributor_coeff": [1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "5HT_Htr3b": {
+    "lig_contributor": ["Tph1", "Tph2", "Ddc", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Htr3b"],
+    "lig_contributor_group": [1, 1, 2, 3, 3],
+    "lig_contributor_coeff": [1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "5HT_Htr4": {
+    "lig_contributor": ["Tph1", "Tph2", "Ddc", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Htr4"],
+    "lig_contributor_group": [1, 1, 2, 3, 3],
+    "lig_contributor_coeff": [1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "5HT_Htr5a": {
+    "lig_contributor": ["Tph1", "Tph2", "Ddc", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Htr5a"],
+    "lig_contributor_group": [1, 1, 2, 3, 3],
+    "lig_contributor_coeff": [1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "5HT_Htr6": {
+    "lig_contributor": ["Tph1", "Tph2", "Ddc", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Htr6"],
+    "lig_contributor_group": [1, 1, 2, 3, 3],
+    "lig_contributor_coeff": [1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "5HT_Htr7": {
+    "lig_contributor": ["Tph1", "Tph2", "Ddc", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Htr7"],
+    "lig_contributor_group": [1, 1, 2, 3, 3],
+    "lig_contributor_coeff": [1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "5HT_Slc6a4": {
+    "lig_contributor": ["Tph1", "Tph2", "Ddc", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Slc6a4"],
+    "lig_contributor_group": [1, 1, 2, 3, 3],
+    "lig_contributor_coeff": [1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand uptake"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "DA_Drd1": {
+    "lig_contributor": ["Th", "Ddc", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Drd1"],
+    "lig_contributor_group": [1, 2, 3, 3],
+    "lig_contributor_coeff": [1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "DA_Drd5": {
+    "lig_contributor": ["Th", "Ddc", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Drd5"],
+    "lig_contributor_group": [1, 2, 3, 3],
+    "lig_contributor_coeff": [1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "DA_Drd2": {
+    "lig_contributor": ["Th", "Ddc", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Drd2"],
+    "lig_contributor_group": [1, 2, 3, 3],
+    "lig_contributor_coeff": [1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "DA_Drd3": {
+    "lig_contributor": ["Th", "Ddc", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Drd3"],
+    "lig_contributor_group": [1, 2, 3, 3],
+    "lig_contributor_coeff": [1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "DA_Drd4": {
+    "lig_contributor": ["Th", "Ddc", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Drd4"],
+    "lig_contributor_group": [1, 2, 3, 3],
+    "lig_contributor_coeff": [1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "DA_Slc6a3": {
+    "lig_contributor": ["Th", "Ddc", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Slc6a3"],
+    "lig_contributor_group": [1, 2, 3, 3],
+    "lig_contributor_coeff": [1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand uptake"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "DA_Comt": {
+    "lig_contributor": ["Th", "Ddc", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Comt"],
+    "lig_contributor_group": [1, 2, 3, 3],
+    "lig_contributor_coeff": [1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand degradation"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Epi_Adra1a": {
+    "lig_contributor": ["Th", "Ddc", "Dbh", "Pnmt", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Adra1a"],
+    "lig_contributor_group": [1, 2, 3, 4, 5, 5],
+    "lig_contributor_coeff": [1, 1, 1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Epi_Adra1b": {
+    "lig_contributor": ["Th", "Ddc", "Dbh", "Pnmt", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Adra1b"],
+    "lig_contributor_group": [1, 2, 3, 4, 5, 5],
+    "lig_contributor_coeff": [1, 1, 1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Epi_Adra1d": {
+    "lig_contributor": ["Th", "Ddc", "Dbh", "Pnmt", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Adra1d"],
+    "lig_contributor_group": [1, 2, 3, 4, 5, 5],
+    "lig_contributor_coeff": [1, 1, 1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Epi_Adra2a": {
+    "lig_contributor": ["Th", "Ddc", "Dbh", "Pnmt", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Adra2a"],
+    "lig_contributor_group": [1, 2, 3, 4, 5, 5],
+    "lig_contributor_coeff": [1, 1, 1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Epi_Adra2b": {
+    "lig_contributor": ["Th", "Ddc", "Dbh", "Pnmt", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Adra2b"],
+    "lig_contributor_group": [1, 2, 3, 4, 5, 5],
+    "lig_contributor_coeff": [1, 1, 1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Epi_Adra2c": {
+    "lig_contributor": ["Th", "Ddc", "Dbh", "Pnmt", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Adra2c"],
+    "lig_contributor_group": [1, 2, 3, 4, 5, 5],
+    "lig_contributor_coeff": [1, 1, 1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Epi_Adrb1": {
+    "lig_contributor": ["Th", "Ddc", "Dbh", "Pnmt", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Adrb1"],
+    "lig_contributor_group": [1, 2, 3, 4, 5, 5],
+    "lig_contributor_coeff": [1, 1, 1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Epi_Adrb2": {
+    "lig_contributor": ["Th", "Ddc", "Dbh", "Pnmt", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Adrb2"],
+    "lig_contributor_group": [1, 2, 3, 4, 5, 5],
+    "lig_contributor_coeff": [1, 1, 1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "Epi_Adrb3": {
+    "lig_contributor": ["Th", "Ddc", "Dbh", "Pnmt", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Adrb3"],
+    "lig_contributor_group": [1, 2, 3, 4, 5, 5],
+    "lig_contributor_coeff": [1, 1, 1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "NE_Adra1a": {
+    "lig_contributor": ["Th", "Ddc", "Dbh", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Adra1a"],
+    "lig_contributor_group": [1, 2, 3, 4, 4],
+    "lig_contributor_coeff": [1, 1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "NE_Adra1b": {
+    "lig_contributor": ["Th", "Ddc", "Dbh", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Adra1b"],
+    "lig_contributor_group": [1, 2, 3, 4, 4],
+    "lig_contributor_coeff": [1, 1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "NE_Adra1d": {
+    "lig_contributor": ["Th", "Ddc", "Dbh", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Adra1d"],
+    "lig_contributor_group": [1, 2, 3, 4, 4],
+    "lig_contributor_coeff": [1, 1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "NE_Adra2a": {
+    "lig_contributor": ["Th", "Ddc", "Dbh", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Adra2a"],
+    "lig_contributor_group": [1, 2, 3, 4, 4],
+    "lig_contributor_coeff": [1, 1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "NE_Adra2b": {
+    "lig_contributor": ["Th", "Ddc", "Dbh", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Adra2b"],
+    "lig_contributor_group": [1, 2, 3, 4, 4],
+    "lig_contributor_coeff": [1, 1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "NE_Adra2c": {
+    "lig_contributor": ["Th", "Ddc", "Dbh", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Adra2c"],
+    "lig_contributor_group": [1, 2, 3, 4, 4],
+    "lig_contributor_coeff": [1, 1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "NE_Adrb1": {
+    "lig_contributor": ["Th", "Ddc", "Dbh", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Adrb1"],
+    "lig_contributor_group": [1, 2, 3, 4, 4],
+    "lig_contributor_coeff": [1, 1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "NE_Adrb2": {
+    "lig_contributor": ["Th", "Ddc", "Dbh", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Adrb2"],
+    "lig_contributor_group": [1, 2, 3, 4, 4],
+    "lig_contributor_coeff": [1, 1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "NE_Adrb3": {
+    "lig_contributor": ["Th", "Ddc", "Dbh", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Adrb3"],
+    "lig_contributor_group": [1, 2, 3, 4, 4],
+    "lig_contributor_coeff": [1, 1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "NE_Slc6a2": {
+    "lig_contributor": ["Th", "Ddc", "Dbh", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Slc6a2"],
+    "lig_contributor_group": [1, 2, 3, 4, 4],
+    "lig_contributor_coeff": [1, 1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand uptake"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "NE_Comt": {
+    "lig_contributor": ["Th", "Ddc", "Dbh", "Slc18a1", "Slc18a2"],
+    "receptor_subunit": ["Comt"],
+    "lig_contributor_group": [1, 2, 3, 4, 4],
+    "lig_contributor_coeff": [1, 1, 1, 1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand degradation"],
+    "ligand_type": ["Neurotransmitter"]
+  },
+  "CO_Gucy1b1": {
+    "lig_contributor": ["Hmox1", "Hmox2"],
+    "receptor_subunit": ["Gucy1b1"],
+    "lig_contributor_group": [1, 1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["gas-effector"],
+    "ligand_type": ["Gas"]
+  },
+  "CO_Gucy1b2": {
+    "lig_contributor": ["Hmox1", "Hmox2"],
+    "receptor_subunit": ["Gucy1b2"],
+    "lig_contributor_group": [1, 1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["gas-effector"],
+    "ligand_type": ["Gas"]
+  },
+  "CO_Gucy1a1": {
+    "lig_contributor": ["Hmox1", "Hmox2"],
+    "receptor_subunit": ["Gucy1a1"],
+    "lig_contributor_group": [1, 1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["gas-effector"],
+    "ligand_type": ["Gas"]
+  },
+  "CO_Gucy1a2": {
+    "lig_contributor": ["Hmox1", "Hmox2"],
+    "receptor_subunit": ["Gucy1a2"],
+    "lig_contributor_group": [1, 1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["gas-effector"],
+    "ligand_type": ["Gas"]
+  },
+  "NO_Gucy1b1": {
+    "lig_contributor": ["Nos1", "Nos2", "Nos3"],
+    "receptor_subunit": ["Gucy1b1"],
+    "lig_contributor_group": [1, 1, 1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["gas-effector"],
+    "ligand_type": ["Gas"]
+  },
+  "NO_Gucy1b2": {
+    "lig_contributor": ["Nos1", "Nos2", "Nos3"],
+    "receptor_subunit": ["Gucy1b2"],
+    "lig_contributor_group": [1, 1, 1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["gas-effector"],
+    "ligand_type": ["Gas"]
+  },
+  "NO_Gucy1a1": {
+    "lig_contributor": ["Nos1", "Nos2", "Nos3"],
+    "receptor_subunit": ["Gucy1a1"],
+    "lig_contributor_group": [1, 1, 1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["gas-effector"],
+    "ligand_type": ["Gas"]
+  },
+  "NO_Gucy1a2": {
+    "lig_contributor": ["Nos1", "Nos2", "Nos3"],
+    "receptor_subunit": ["Gucy1a2"],
+    "lig_contributor_group": [1, 1, 1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["gas-effector"],
+    "ligand_type": ["Gas"]
+  },
+  "Nrxn2_Nlgn1": {
+    "lig_contributor": ["Nrxn2"],
+    "receptor_subunit": ["Nlgn1"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Synaptic adhesion molecule"]
+  },
+  "Nrxn3_Nlgn1": {
+    "lig_contributor": ["Nrxn3"],
+    "receptor_subunit": ["Nlgn1"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Synaptic adhesion molecule"]
+  },
+  "Nrxn1_Nlgn2": {
+    "lig_contributor": ["Nrxn1"],
+    "receptor_subunit": ["Nlgn2"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Synaptic adhesion molecule"]
+  },
+  "Nrxn3_Nlgn2": {
+    "lig_contributor": ["Nrxn3"],
+    "receptor_subunit": ["Nlgn2"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Synaptic adhesion molecule"]
+  },
+  "Nrxn1_Nlgn3": {
+    "lig_contributor": ["Nrxn1"],
+    "receptor_subunit": ["Nlgn3"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Synaptic adhesion molecule"]
+  },
+  "Nrxn2_Nlgn3": {
+    "lig_contributor": ["Nrxn2"],
+    "receptor_subunit": ["Nlgn3"],
+    "lig_contributor_group": [1],
+    "lig_contributor_coeff": [1],
+    "receptor_subunit_group": [1],
+    "receptor_subunit_coeff": [1],
+    "interaction_type": ["ligand-receptor"],
+    "ligand_type": ["Synaptic adhesion molecule"]
+  }
+}

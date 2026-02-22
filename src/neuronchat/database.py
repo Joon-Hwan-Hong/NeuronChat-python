@@ -1,0 +1,150 @@
+"""Interaction database loading and management."""
+
+from __future__ import annotations
+
+import json
+from importlib import resources
+from typing import Any
+
+from neuronchat.core import InteractionEntry
+
+_VALID_SPECIES = ("mouse", "human")
+
+
+def _unwrap_scalar(v: Any) -> Any:
+    """Unwrap single-element lists produced by R's toJSON."""
+    if isinstance(v, list) and len(v) == 1:
+        return v[0]
+    return v
+
+
+def _entry_from_dict(d: dict[str, Any]) -> InteractionEntry:
+    """Convert a JSON dict to an InteractionEntry."""
+    return InteractionEntry(
+        lig_contributor=d["lig_contributor"],
+        receptor_subunit=d["receptor_subunit"],
+        lig_contributor_group=d["lig_contributor_group"],
+        lig_contributor_coeff=[float(x) for x in d["lig_contributor_coeff"]],
+        receptor_subunit_group=d["receptor_subunit_group"],
+        receptor_subunit_coeff=[float(x) for x in d["receptor_subunit_coeff"]],
+        interaction_type=_unwrap_scalar(d["interaction_type"]),
+        ligand_type=_unwrap_scalar(d["ligand_type"]),
+    )
+
+
+def load_db(species: str) -> dict[str, InteractionEntry]:
+    """Load a bundled interaction database.
+
+    Parameters
+    ----------
+    species : str
+        'mouse' or 'human'.
+
+    Returns
+    -------
+    dict mapping interaction name -> InteractionEntry, sorted by name,
+    with duplicates removed (first occurrence kept).
+    """
+    if species not in _VALID_SPECIES:
+        raise ValueError(
+            f"Unknown database '{species}'. Choose from: {_VALID_SPECIES}"
+        )
+
+    ref = resources.files("neuronchat.data").joinpath(
+        f"interactionDB_{species}.json"
+    )
+    with resources.as_file(ref) as path:
+        with open(path) as f:
+            raw = json.load(f)
+
+    # De-duplicate (keep first) and sort by name
+    seen: set[str] = set()
+    db: dict[str, InteractionEntry] = {}
+    for name in sorted(raw.keys()):
+        if name not in seen:
+            seen.add(name)
+            db[name] = _entry_from_dict(raw[name])
+
+    return db
+
+
+def update_interaction_db(
+    db: dict[str, InteractionEntry],
+    interaction_name: str,
+    lig_contributor: list[str],
+    receptor_subunit: list[str],
+    interaction_type: str = "user_defined",
+    ligand_type: str = "user_defined",
+    lig_contributor_group: list[int] | None = None,
+    lig_contributor_coeff: list[float] | None = None,
+    receptor_subunit_group: list[int] | None = None,
+    receptor_subunit_coeff: list[float] | None = None,
+) -> dict[str, InteractionEntry]:
+    """Add a new interaction to the database.
+
+    Parameters
+    ----------
+    db : dict
+        Current interaction database.
+    interaction_name : str
+        Name for the new interaction. Must not already exist in db.
+    lig_contributor : list[str]
+        Gene symbols contributing to ligand abundance.
+    receptor_subunit : list[str]
+        Gene symbols for receptor subunits.
+    lig_contributor_group : list[int] | None
+        Group assignment per ligand gene. Defaults to all-1.
+    lig_contributor_coeff : list[float] | None
+        Stoichiometric coefficient per group. Defaults to [1.0].
+    receptor_subunit_group : list[int] | None
+        Group assignment per receptor gene. Defaults to all-1.
+    receptor_subunit_coeff : list[float] | None
+        Stoichiometric coefficient per group. Defaults to [1.0].
+
+    Returns
+    -------
+    New dict with the entry appended (original dict is not mutated).
+    """
+    if interaction_name in db:
+        raise ValueError(
+            f"Interaction name '{interaction_name}' already exists in the database"
+        )
+
+    if lig_contributor_group is None:
+        lig_contributor_group = [1] * len(lig_contributor)
+        lig_contributor_coeff = [1.0]
+    if receptor_subunit_group is None:
+        receptor_subunit_group = [1] * len(receptor_subunit)
+        receptor_subunit_coeff = [1.0]
+
+    if len(lig_contributor_group) != len(lig_contributor):
+        raise ValueError(
+            "lig_contributor_group length doesn't match lig_contributor length"
+        )
+    if len(receptor_subunit_group) != len(receptor_subunit):
+        raise ValueError(
+            "receptor_subunit_group length doesn't match receptor_subunit length"
+        )
+    if len(lig_contributor_coeff) != len(set(lig_contributor_group)):
+        raise ValueError(
+            "lig_contributor_coeff length doesn't match number of unique lig_contributor_group values"
+        )
+    if len(receptor_subunit_coeff) != len(set(receptor_subunit_group)):
+        raise ValueError(
+            "receptor_subunit_coeff length doesn't match number of unique receptor_subunit_group values"
+        )
+
+    new_entry = InteractionEntry(
+        lig_contributor=lig_contributor,
+        receptor_subunit=receptor_subunit,
+        lig_contributor_group=lig_contributor_group,
+        lig_contributor_coeff=lig_contributor_coeff,
+        receptor_subunit_group=receptor_subunit_group,
+        receptor_subunit_coeff=receptor_subunit_coeff,
+        interaction_type=interaction_type,
+        ligand_type=ligand_type,
+    )
+
+    updated = dict(db)
+    updated[interaction_name] = new_entry
+    return updated
