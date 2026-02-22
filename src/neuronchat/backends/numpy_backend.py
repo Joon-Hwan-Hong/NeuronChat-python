@@ -103,33 +103,37 @@ class NumpyBackend(ComputeBackend):
         """Compute stoichiometric expression per cell group.
 
         Matches R logic in cal_prob_mtx_downstream lines 312-327:
+        - R iterates i in 1:length(coeff), searching for group == i
         - For each group i, average expression of genes in that group
+        - If no genes in group i, set to 1.0 (neutral in geometric mean)
         - Expand by coefficients: repeat each group column by its coeff
         - Geometric mean across expanded columns
         """
         groups_arr = np.array(groups)
-        unique_groups = sorted(set(groups))
-        n_unique = len(unique_groups)
+        n_coeff = len(coeffs)
 
-        # Step 1: per-group average
-        group_expr = np.zeros((n_groups, n_unique), dtype=np.float64)
-        for gi, g in enumerate(unique_groups):
-            gene_idx = np.where(groups_arr == g)[0]
+        # Step 1: per-group average — iterate over group IDs 1..n_coeff
+        # (matching R's for(i in 1:length(coeff)) with which(group == i))
+        group_expr = np.zeros((n_groups, n_coeff), dtype=np.float64)
+        for i in range(n_coeff):
+            group_id = i + 1  # R is 1-indexed
+            gene_idx = np.where(groups_arr == group_id)[0]
             if len(gene_idx) == 0:
-                group_expr[:, gi] = 1.0
+                group_expr[:, i] = 1.0
             elif len(gene_idx) == 1:
-                group_expr[:, gi] = gene_expr[:, gene_idx[0]]
+                group_expr[:, i] = gene_expr[:, gene_idx[0]]
             else:
-                group_expr[:, gi] = gene_expr[:, gene_idx].mean(axis=1)
+                group_expr[:, i] = gene_expr[:, gene_idx].mean(axis=1)
 
         # Step 2: stoichiometric combination
-        if n_unique == 1 and coeffs[0] == 1:
+        if n_coeff == 1 and coeffs[0] == 1:
             return group_expr[:, 0]
 
         # Expand: repeat columns by coefficients
+        # R: rep(1:length(coeff), coeff) — repeat each column index by its coeff
         rep_coeff = []
-        for gi, g in enumerate(unique_groups):
-            rep_coeff.extend([gi] * int(coeffs[gi]))
+        for i in range(n_coeff):
+            rep_coeff.extend([i] * int(coeffs[i]))
         expanded = group_expr[:, rep_coeff]
 
         # Geometric mean across expanded columns
@@ -183,13 +187,11 @@ class NumpyBackend(ComputeBackend):
             df_j = df.copy()
             labels_j = original_labels.copy()
 
-            # Shuffle sender labels among sender cells
-            sender_labels = labels_j[sender_mask]
-            labels_j[sender_mask] = np.random.permutation(sender_labels)
+            # Shuffle sender labels among sender cells (from original labels)
+            labels_j[sender_mask] = np.random.permutation(original_labels[sender_mask])
 
-            # Shuffle receiver labels among receiver cells
-            receiver_labels = labels_j[receiver_mask]
-            labels_j[receiver_mask] = np.random.permutation(receiver_labels)
+            # Shuffle receiver labels among receiver cells (from original labels)
+            labels_j[receiver_mask] = np.random.permutation(original_labels[receiver_mask])
 
             df_j["cell_subclass"] = labels_j
 

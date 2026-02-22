@@ -85,8 +85,8 @@ class TorchBackend(ComputeBackend):
 
         for j in range(M):
             labels_j = original_labels.copy()
-            labels_j[sender_mask] = np.random.permutation(labels_j[sender_mask])
-            labels_j[receiver_mask] = np.random.permutation(labels_j[receiver_mask])
+            labels_j[sender_mask] = np.random.permutation(original_labels[sender_mask])
+            labels_j[receiver_mask] = np.random.permutation(original_labels[receiver_mask])
 
             df_j = df.copy()
             df_j["cell_subclass"] = labels_j
