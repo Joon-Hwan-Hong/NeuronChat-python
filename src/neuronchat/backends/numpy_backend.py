@@ -34,7 +34,107 @@ class NumpyBackend(ComputeBackend):
     def cal_prob_mtx(self, df, sender, receiver, lig_genes, lig_groups,
                      lig_coeffs, rec_genes, rec_groups, rec_coeffs,
                      method=None, K=0.5, mean_method=None):
-        raise NotImplementedError("Will be implemented in Task 7")
+        gene_used = list(lig_genes) + list(rec_genes)
+        expr_gene, cell_rownames = self.cal_expr_by_group(df, gene_used, mean_method)
+        n_groups = len(cell_rownames)
+        n_lig = len(lig_genes)
+
+        if method is None:
+            lig_expr = self._stoichiometric_expr(
+                expr_gene[:, :n_lig], lig_groups, lig_coeffs, n_groups
+            )
+            rec_expr = self._stoichiometric_expr(
+                expr_gene[:, n_lig:], rec_groups, rec_coeffs, n_groups
+            )
+            prob_mtx = lig_expr.reshape(-1, 1) @ rec_expr.reshape(1, -1)
+
+        elif method == "CellChat":
+            if n_lig > 1:
+                lig_expr = np.exp(np.mean(np.log(expr_gene[:, :n_lig]), axis=1))
+            else:
+                lig_expr = expr_gene[:, 0]
+            n_rec = len(rec_genes)
+            if n_rec > 1:
+                rec_expr = np.exp(np.mean(np.log(expr_gene[:, n_lig:]), axis=1))
+            else:
+                rec_expr = expr_gene[:, n_lig]
+
+            def hill(x, k):
+                return x ** 2 / (x ** 2 + k ** 2)
+
+            prob_mtx = hill(lig_expr.reshape(-1, 1), K) @ hill(rec_expr.reshape(1, -1), K)
+
+        elif method == "CellPhoneDB":
+            if n_lig > 1:
+                lig_expr = np.min(expr_gene[:, :n_lig], axis=1)
+            else:
+                lig_expr = expr_gene[:, 0]
+            n_rec = len(rec_genes)
+            if n_rec > 1:
+                rec_expr = np.min(expr_gene[:, n_lig:], axis=1)
+            else:
+                rec_expr = expr_gene[:, n_lig]
+
+            lig_bcast = lig_expr.reshape(-1, 1) @ np.ones((1, n_groups))
+            rec_bcast = np.ones((n_groups, 1)) @ rec_expr.reshape(1, -1)
+            prob_mtx = (lig_bcast + rec_bcast) / 2
+            prob_mtx *= (lig_bcast > 0) * (rec_bcast > 0)
+        else:
+            raise ValueError(f"Unknown method: '{method}'")
+
+        # Sender/receiver subsetting
+        sender_idx = [cell_rownames.index(s) for s in sender]
+        receiver_idx = [cell_rownames.index(r) for r in receiver]
+        prob_mtx_sub = prob_mtx[np.ix_(sender_idx, receiver_idx)]
+
+        return {
+            "prob_mtx": prob_mtx_sub,
+            "ligand_score": lig_expr,
+            "receptor_score": rec_expr,
+        }
+
+    @staticmethod
+    def _stoichiometric_expr(
+        gene_expr: np.ndarray,
+        groups: list[int],
+        coeffs: list[float],
+        n_groups: int,
+    ) -> np.ndarray:
+        """Compute stoichiometric expression per cell group.
+
+        Matches R logic in cal_prob_mtx_downstream lines 312-327:
+        - For each group i, average expression of genes in that group
+        - Expand by coefficients: repeat each group column by its coeff
+        - Geometric mean across expanded columns
+        """
+        groups_arr = np.array(groups)
+        unique_groups = sorted(set(groups))
+        n_unique = len(unique_groups)
+
+        # Step 1: per-group average
+        group_expr = np.zeros((n_groups, n_unique), dtype=np.float64)
+        for gi, g in enumerate(unique_groups):
+            gene_idx = np.where(groups_arr == g)[0]
+            if len(gene_idx) == 0:
+                group_expr[:, gi] = 1.0
+            elif len(gene_idx) == 1:
+                group_expr[:, gi] = gene_expr[:, gene_idx[0]]
+            else:
+                group_expr[:, gi] = gene_expr[:, gene_idx].mean(axis=1)
+
+        # Step 2: stoichiometric combination
+        if n_unique == 1 and coeffs[0] == 1:
+            return group_expr[:, 0]
+
+        # Expand: repeat columns by coefficients
+        rep_coeff = []
+        for gi, g in enumerate(unique_groups):
+            rep_coeff.extend([gi] * int(coeffs[gi]))
+        expanded = group_expr[:, rep_coeff]
+
+        # Geometric mean across expanded columns
+        result = np.exp(np.mean(np.log(expanded), axis=1))
+        return result
 
     def permutation_test(self, df, sender, receiver, lig_genes, lig_groups,
                          lig_coeffs, rec_genes, rec_groups, rec_coeffs,
