@@ -1,3 +1,12 @@
 inst/doc
 .Rproj.user
 .worktrees/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+dist/
+build/
+.venv/
