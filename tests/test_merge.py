@@ -6,9 +6,10 @@ from neuronchat.create import create_neuronchat, merge_neuronchat
 from neuronchat.run import run_neuronchat
 
 
-def _make_obj(seed, cell_prefix, n_cells=20):
+def _make_obj(seed, cell_prefix, n_cells=20, gene_names=None):
     np.random.seed(seed)
-    gene_names = ["Vip", "Vipr1", "Npy", "Npy1r"]
+    if gene_names is None:
+        gene_names = ["Vip", "Vipr1", "Npy", "Npy1r"]
     X = np.random.rand(n_cells, len(gene_names))
     obs = pd.DataFrame(
         {"cell_type": (["Exc"] * (n_cells // 2) + ["Inh"] * (n_cells // 2))},
@@ -52,6 +53,16 @@ class TestMergeNeuronChat:
         )
         assert merged.mode == "merged"
 
+    def test_cell_prefix_does_not_mutate_input(self):
+        """cell_prefix=True should not modify the input objects."""
+        obj1 = _make_obj(1, "same")
+        obj2 = _make_obj(2, "same")
+        original_index_1 = obj1.data_signaling.index.tolist()
+        original_index_2 = obj2.data_signaling.index.tolist()
+        merge_neuronchat([obj1, obj2], names=["d1", "d2"], cell_prefix=True)
+        assert obj1.data_signaling.index.tolist() == original_index_1
+        assert obj2.data_signaling.index.tolist() == original_index_2
+
     def test_default_names(self):
         obj1 = _make_obj(1, "a")
         obj2 = _make_obj(2, "b")
@@ -66,27 +77,9 @@ class TestMergeNeuronChat:
         merged = merge_neuronchat(
             [obj1, obj2], names=["d1", "d2"], merge_data=True
         )
-        n1 = obj1.data.shape[0] if obj1.data.ndim == 2 else len(obj1.data)
-        n2 = obj2.data.shape[0] if obj2.data.ndim == 2 else len(obj2.data)
+        n1 = obj1.data.shape[0]
+        n2 = obj2.data.shape[0]
         assert merged.data.shape[0] == n1 + n2
-
-    def test_merge_data_gene_dim_mismatch(self):
-        """merge_data=True with different gene counts should raise."""
-        obj1 = _make_obj(1, "ds1")
-        # Create obj2 with different number of genes
-        np.random.seed(3)
-        gene_names = ["Vip", "Vipr1", "Npy"]  # 3 genes instead of 4
-        X = np.random.rand(20, len(gene_names))
-        obs = pd.DataFrame(
-            {"cell_type": (["Exc"] * 10 + ["Inh"] * 10)},
-            index=[f"ds2_{i}" for i in range(20)],
-        )
-        var = pd.DataFrame(index=gene_names)
-        adata = anndata.AnnData(X=X, obs=obs, var=var)
-        obj2 = create_neuronchat(adata, db="mouse", group_by="cell_type")
-        obj2 = run_neuronchat(obj2, M=0, n_jobs=1)
-        with pytest.raises(ValueError, match="gene dimensions differ"):
-            merge_neuronchat([obj1, obj2], names=["d1", "d2"], merge_data=True)
 
     def test_merge_data_true_with_keep_data_false_raises(self):
         """merge_data=True should raise when objects have no data matrix."""
@@ -95,6 +88,13 @@ class TestMergeNeuronChat:
         obj2 = _make_obj(2, "ds2")
         with pytest.raises(ValueError, match="keep_data=False"):
             merge_neuronchat([obj1, obj2], names=["d1", "d2"], merge_data=True)
+
+    def test_merge_data_false_stores_none(self):
+        """merge_data=False should store data=None on merged object."""
+        obj1 = _make_obj(1, "ds1")
+        obj2 = _make_obj(2, "ds2")
+        merged = merge_neuronchat([obj1, obj2], names=["d1", "d2"])
+        assert merged.data is None
 
     def test_merge_data_false_works_without_data(self):
         """Default merge (merge_data=False) should work with keep_data=False objects."""
@@ -128,3 +128,29 @@ class TestMergeNeuronChat:
         assert merged.mode == "merged"
         assert obj1.data is None
         assert obj2.data is None
+
+    def test_union_signaling_genes(self):
+        """Objects with different gene sets should use union of signaling genes."""
+        # obj1 has genes A, obj2 has genes A+B — merged should have A+B signaling
+        obj1 = _make_obj(1, "ds1", gene_names=["Vip", "Vipr1", "Npy", "Npy1r"])
+        obj2 = _make_obj(2, "ds2", gene_names=["Vip", "Vipr1", "Npy", "Npy1r",
+                                                  "Gls", "Slc17a6"])
+        merged = merge_neuronchat([obj1, obj2], names=["d1", "d2"])
+        sig_cols = set(merged.data_signaling.columns) - {"cell_subclass"}
+        # Union: all signaling genes from both objects that are in the
+        # intersection of full gene sets
+        obj1_sig = set(obj1.data_signaling.columns) - {"cell_subclass"}
+        obj2_sig = set(obj2.data_signaling.columns) - {"cell_subclass"}
+        # Union of signaling genes, intersected with shared full gene set
+        shared_full_genes = set(obj1.var_names) & set(obj2.var_names)
+        expected = (obj1_sig | obj2_sig) & shared_full_genes
+        assert sig_cols == expected
+
+    def test_intersection_fallback_warns_on_mismatch(self):
+        """Intersection fallback should warn when gene sets differ."""
+        obj1 = _make_obj(1, "ds1", gene_names=["Vip", "Vipr1"])
+        obj2 = _make_obj(2, "ds2", gene_names=["Vip", "Vipr1", "Npy", "Npy1r"])
+        obj1.data = None  # Force intersection fallback
+        obj1.var_names = None
+        with pytest.warns(UserWarning, match="intersection"):
+            merge_neuronchat([obj1, obj2], names=["d1", "d2"])

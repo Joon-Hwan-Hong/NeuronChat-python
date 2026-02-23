@@ -39,6 +39,9 @@ class NeuronChat:
     db: dict[str, InteractionEntry]
     lr: list[str]
 
+    # Gene names for data matrix columns (needed for merge union behavior)
+    var_names: list[str] | None = None
+
     # Populated by run_neuronchat
     net: dict[str, np.ndarray] | None = None
     net0: dict[str, np.ndarray] | None = None

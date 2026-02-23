@@ -111,8 +111,132 @@ def create_neuronchat(
         idents=idents,
         db=interaction_db,
         lr=list(interaction_db.keys()),
+        var_names=list(adata.var_names),
         mode="single",
     )
+
+
+def _build_cell_names(objects, names, cell_prefix):
+    """Build per-object cell name lists, optionally prefixed.
+
+    Does NOT mutate input objects. Returns a list of cell name arrays,
+    one per object.
+    """
+    cell_names_per_obj = []
+    for obj, name in zip(objects, names):
+        original = obj.data_signaling.index.tolist()
+        if cell_prefix:
+            cell_names_per_obj.append([f"{c}_{name}" for c in original])
+        else:
+            cell_names_per_obj.append(original)
+
+    if not cell_prefix:
+        all_cells = [c for names_list in cell_names_per_obj for c in names_list]
+        if len(all_cells) != len(set(all_cells)):
+            raise ValueError(
+                "Duplicate cell names detected across datasets. "
+                "Set cell_prefix=True to avoid this."
+            )
+
+    return cell_names_per_obj
+
+
+def _merge_signaling_union(objects, cell_names_per_obj):
+    """Merge signaling data using UNION of genes, re-derived from raw data.
+
+    Matches R's mergeNeuronChat behavior:
+    1. Intersect genes across objects' full data matrices (var_names)
+    2. Union signaling gene names across objects' data_signaling
+    3. Re-derive signaling data from the merged raw data (no re-normalization)
+
+    Returns (data_sig_joint, data_joint_full, var_names_joint).
+    """
+    # Intersect full gene sets across objects (R lines 191-194)
+    genes_use = set(objects[0].var_names)
+    for obj in objects[1:]:
+        genes_use &= set(obj.var_names)
+    genes_use_sorted = sorted(genes_use)
+
+    # Build merged raw data matrix: cells x genes_use (R lines 195-198)
+    var_name_to_idx_per_obj = [
+        {name: i for i, name in enumerate(obj.var_names)}
+        for obj in objects
+    ]
+    data_blocks = []
+    for obj, idx_map in zip(objects, var_name_to_idx_per_obj):
+        col_idx = [idx_map[g] for g in genes_use_sorted]
+        if scipy.sparse.issparse(obj.data):
+            block = obj.data[:, col_idx].toarray()
+        else:
+            block = obj.data[:, col_idx]
+        data_blocks.append(np.asarray(block, dtype=np.float64))
+    data_joint = np.vstack(data_blocks)
+
+    # Union of signaling gene names (R line 199)
+    signaling_genes_union: set[str] = set()
+    for obj in objects:
+        sig_cols = set(obj.data_signaling.columns) - {"cell_subclass"}
+        signaling_genes_union |= sig_cols
+
+    # Subset to genes present in the merged data (R line 200)
+    genes_use_set = set(genes_use_sorted)
+    sig_genes_sorted = sorted(signaling_genes_union & genes_use_set)
+
+    # Re-derive signaling data from raw merged data (R line 200, no
+    # re-normalization — matches R's mergeNeuronChat which uses raw values)
+    gene_to_col = {g: i for i, g in enumerate(genes_use_sorted)}
+    sig_col_idx = [gene_to_col[g] for g in sig_genes_sorted]
+    sig_values = data_joint[:, sig_col_idx]
+
+    # Build cell names and cell_subclass
+    all_cell_names = [c for names_list in cell_names_per_obj for c in names_list]
+    cell_subclass = []
+    for obj in objects:
+        cell_subclass.extend(obj.data_signaling["cell_subclass"].values.tolist())
+
+    data_sig_joint = pd.DataFrame(
+        sig_values, columns=sig_genes_sorted, index=all_cell_names,
+    )
+    data_sig_joint["cell_subclass"] = cell_subclass
+
+    return data_sig_joint, data_joint, genes_use_sorted
+
+
+def _merge_signaling_intersection(objects, cell_names_per_obj):
+    """Merge signaling data using INTERSECTION of gene columns.
+
+    Fallback when objects lack raw data matrices (keep_data=False).
+    Uses pre-normalized data_signaling values directly.
+    """
+    import warnings
+
+    gene_cols_sets = [
+        set(obj.data_signaling.columns) - {"cell_subclass"}
+        for obj in objects
+    ]
+    union_genes = gene_cols_sets[0].union(*gene_cols_sets[1:])
+    common_genes = gene_cols_sets[0].intersection(*gene_cols_sets[1:])
+
+    if common_genes != union_genes:
+        warnings.warn(
+            f"Objects have different signaling gene sets "
+            f"({len(union_genes)} union, {len(common_genes)} intersection). "
+            "Using intersection because some objects lack raw data matrices "
+            "(keep_data=False). To use R-faithful union behavior, recreate "
+            "objects with keep_data=True.",
+            stacklevel=3,
+        )
+
+    common_gene_cols = sorted(common_genes)
+
+    # Rebuild DataFrames with prefixed cell names
+    frames = []
+    for obj, cell_names in zip(objects, cell_names_per_obj):
+        df = obj.data_signaling[common_gene_cols + ["cell_subclass"]].copy()
+        df.index = cell_names
+        frames.append(df)
+
+    return pd.concat(frames, axis=0)
 
 
 def merge_neuronchat(
@@ -130,7 +254,7 @@ def merge_neuronchat(
     names : list[str] | None
         Dataset names. Defaults to Dataset_1, Dataset_2, etc.
     merge_data : bool
-        Whether to merge the full data matrix (not just signaling data).
+        Whether to store the merged full data matrix on the result.
     cell_prefix : bool
         Whether to prefix cell names with dataset name to avoid collisions.
 
@@ -144,23 +268,8 @@ def merge_neuronchat(
     if len(names) != len(objects):
         raise ValueError("Length of names must match length of objects")
 
-    # Handle cell name collisions.
-    # NOTE: cell_prefix=True mutates the input objects' data_signaling index,
-    # faithful to R's mergeNeuronChat which also mutates input objects in-place.
-    if cell_prefix:
-        for i, (obj, name) in enumerate(zip(objects, names)):
-            new_index = [f"{c}_{name}" for c in obj.data_signaling.index]
-            obj.data_signaling = obj.data_signaling.copy()
-            obj.data_signaling.index = new_index
-    else:
-        all_cells: list[str] = []
-        for obj in objects:
-            all_cells.extend(obj.data_signaling.index.tolist())
-        if len(all_cells) != len(set(all_cells)):
-            raise ValueError(
-                "Duplicate cell names detected across datasets. "
-                "Set cell_prefix=True to avoid this."
-            )
+    # Build cell names without mutating input objects
+    cell_names_per_obj = _build_cell_names(objects, names, cell_prefix)
 
     # Merge net and idents
     net_merged = {name: obj.net for name, obj in zip(names, objects)}
@@ -180,23 +289,22 @@ def merge_neuronchat(
         dataset_labels.extend([name] * len(obj.meta))
     meta_joint["datasets"] = pd.Categorical(dataset_labels, categories=names)
 
-    # Merge signaling data — use intersection of gene columns across objects.
-    # NOTE: R's mergeNeuronChat takes the UNION of signaling genes and re-derives
-    # data.signaling.joint from the merged raw @data matrix. We use intersection
-    # because the Python port stores pre-normalized data_signaling and does not
-    # re-derive from raw data. In practice, objects from the same species/DB
-    # have identical gene sets, so the result is equivalent.
-    gene_cols_sets = [
-        set(obj.data_signaling.columns) - {"cell_subclass"}
+    # Merge signaling data: union (R-faithful) or intersection (fallback)
+    has_raw_data = all(
+        obj.data is not None and obj.var_names is not None
         for obj in objects
-    ]
-    common_gene_cols = sorted(
-        gene_cols_sets[0].intersection(*gene_cols_sets[1:])
     )
-    data_sig_joint = pd.concat(
-        [obj.data_signaling[common_gene_cols + ["cell_subclass"]] for obj in objects],
-        axis=0,
-    )
+
+    if has_raw_data:
+        data_sig_joint, data_joint_raw, var_names_joint = _merge_signaling_union(
+            objects, cell_names_per_obj,
+        )
+    else:
+        data_sig_joint = _merge_signaling_intersection(
+            objects, cell_names_per_obj,
+        )
+        data_joint_raw = None
+        var_names_joint = None
 
     # Joint idents
     idents_list = []
@@ -209,48 +317,27 @@ def merge_neuronchat(
     idents_joint = pd.Categorical(idents_list, categories=idents_levels)
     idents_merged["joint"] = idents_joint
 
-    # Data matrix
+    # Data matrix for the merged object
     if merge_data:
-        # Merge full data matrices (cells x genes) across objects.
-        # R uses rowname-based intersection; Python requires matching gene dimension
-        # since NeuronChat.data doesn't carry gene names.
-        missing = [i for i, obj in enumerate(objects) if obj.data is None]
-        if missing:
+        if data_joint_raw is None:
+            missing = [i for i, obj in enumerate(objects) if obj.data is None]
             raise ValueError(
                 f"merge_data=True but objects at indices {missing} have no "
                 "data matrix (created with keep_data=False). Recreate them "
                 "with keep_data=True to use merge_data=True."
             )
-        gene_dims = set()
-        for obj in objects:
-            if scipy.sparse.issparse(obj.data):
-                gene_dims.add(obj.data.shape[1])
-            elif obj.data.ndim == 2:
-                gene_dims.add(obj.data.shape[1])
-            else:
-                gene_dims.add(obj.data.shape[0])
-        if len(gene_dims) != 1:
-            raise ValueError(
-                f"Cannot merge full data matrices: gene dimensions differ "
-                f"{sorted(gene_dims)}. All objects must have the same genes "
-                "when merge_data=True."
-            )
-        if scipy.sparse.issparse(objects[0].data):
-            data_joint = scipy.sparse.vstack([obj.data for obj in objects])
-        else:
-            data_joint = np.vstack([obj.data for obj in objects])
+        data_out = data_joint_raw
     else:
-        # When merge_data=False, R omits the data slot entirely. We store
-        # transposed signaling data as a minimal stand-in (genes x cells).
-        data_joint = data_sig_joint.drop(columns=["cell_subclass"]).values.T
+        data_out = None
 
     return NeuronChat(
-        data=data_joint,
+        data=data_out,
         data_signaling=data_sig_joint,
         meta=meta_joint,
         idents=idents_merged,
         db=objects[0].db,
         lr=objects[0].lr,
+        var_names=var_names_joint,
         net=net_merged,
         mode="merged",
     )

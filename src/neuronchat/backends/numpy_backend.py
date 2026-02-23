@@ -221,7 +221,12 @@ class NumpyBackend(ComputeBackend):
             exceeds = (perm_result["prob_mtx"] > prob_mtx).astype(np.float64)
             count += exceeds * alive
 
-            # Sequential rejection: mark pairs where count > fdr * M
+            # Sequential rejection: mark pairs where count > fdr * M.
+            # Once count exceeds fdr * M, the p-value (count/M) is > fdr,
+            # which is guaranteed to fail BH correction (max BH threshold
+            # is fdr). The net result is identical to R; however, reported
+            # p-values for non-significant entries will be underestimates
+            # since we stop counting early.
             alive &= count <= early_stop_threshold
 
         pvalue = count / M
