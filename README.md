@@ -35,6 +35,12 @@ obj = run_neuronchat(obj, M=100, n_jobs=4)
 
 # Aggregate networks across interaction pairs
 agg = net_aggregation(obj.net, method="weight")
+
+# GPU-accelerated (auto-detect all GPUs)
+obj = run_neuronchat(obj, M=100, device="cuda")
+
+# Explicit multi-GPU
+obj = run_neuronchat(obj, M=100, device=["cuda:0", "cuda:1"])
 ```
 
 ## Architecture
@@ -56,7 +62,7 @@ src/neuronchat/
     ├── __init__.py           # get_backend() factory
     ├── base.py               # ComputeBackend ABC
     ├── numpy_backend.py      # CPU: expression, probability, permutation test
-    └── torch_backend.py      # GPU: batched permutation comparison on CUDA
+    └── torch_backend.py      # GPU: per-permutation expr+prob on CUDA, multi-GPU
 ```
 
 **Data flow:**
@@ -65,7 +71,7 @@ src/neuronchat/
 2. `run_neuronchat` — for each interaction, compute sender/receiver probability matrix via the selected backend, optionally run permutation test with BH-FDR filtering. Interactions are parallelized across CPU cores via joblib.
 3. `net_aggregation` — collapse per-interaction network matrices into a single summary matrix
 
-**Backend strategy pattern:** `run_neuronchat(device="cpu")` uses `NumpyBackend`; `device="cuda"` uses `TorchBackend` which delegates single-shot computations to CPU and batches the permutation comparison (M x n_sender x n_receiver) on GPU.
+**Backend strategy pattern:** `run_neuronchat(device="cpu")` uses `NumpyBackend`; `device="cuda"` uses `TorchBackend` which runs grouped expression aggregation and probability matrix computation on GPU for each permutation. Multi-GPU is supported: `device="cuda"` auto-detects all GPUs, `device="cuda:0"` uses a single GPU, and `device=["cuda:0", "cuda:1"]` uses specific GPUs. Permutations are split evenly across GPUs via `ThreadPoolExecutor`.
 
 ## API Reference
 
@@ -79,7 +85,7 @@ Creates a `NeuronChat` object from an AnnData object.
 - **layer** — `None` for `adata.X`, or a key in `adata.layers`
 - **keep_data** — store the full expression matrix (default `True`). Set to `False` to save memory on large datasets; only needed for `merge_neuronchat` with `merge_data=True`
 
-### `run_neuronchat(obj, M=100, fdr=0.05, method=None, K=0.5, sender=None, receiver=None, strict=1, n_jobs=4, device="cpu", mean_method=None)`
+### `run_neuronchat(obj, M=100, fdr=0.05, method=None, K=0.5, sender=None, receiver=None, strict=1, n_jobs=4, device="cpu", mean_method=None, seed=None)`
 
 Runs communication inference for all interactions in the database.
 
@@ -87,8 +93,8 @@ Runs communication inference for all interactions in the database.
 - **fdr** — false discovery rate threshold for BH correction
 - **method** — `None` (default stoichiometric), `"CellChat"`, or `"CellPhoneDB"`
 - **sender/receiver** — subsets of cell groups (default: all groups)
-- **n_jobs** — CPU parallelism across interactions (ignored when `device="cuda"`)
-- **device** — `"cpu"` or `"cuda"` for GPU-accelerated permutation testing
+- **n_jobs** — CPU parallelism across interactions (ignored when device is GPU)
+- **device** — `"cpu"`, `"cuda"` (auto-detect all GPUs), `"cuda:N"` (single GPU), or `["cuda:0", "cuda:1"]` (explicit multi-GPU)
 - **seed** — random seed for reproducible permutation tests
 
 **Output fields** populated on the returned `NeuronChat` object:

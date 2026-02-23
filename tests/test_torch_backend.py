@@ -17,7 +17,7 @@ def np_backend():
 
 @pytest.fixture
 def torch_backend():
-    return TorchBackend(device="cuda")
+    return TorchBackend(device="cuda:0")
 
 
 @pytest.fixture
@@ -31,6 +31,11 @@ def test_df():
         "rec1": np.random.rand(n),
         "cell_subclass": groups,
     })
+
+
+# ------------------------------------------------------------------
+# Existing tests — CPU delegation matches numpy
+# ------------------------------------------------------------------
 
 
 class TestTorchBackendMatchesNumpy:
@@ -91,3 +96,136 @@ class TestTorchBackendMatchesNumpy:
         torch_res = torch_backend.permutation_test(test_df, **kwargs)
         np.testing.assert_allclose(torch_res["net"], np_res["net"], atol=1e-12)
         np.testing.assert_allclose(torch_res["net0"], np_res["net0"], atol=1e-12)
+
+
+# ------------------------------------------------------------------
+# GPU-accelerated permutation tests
+# ------------------------------------------------------------------
+
+
+class TestGPUPermutation:
+    def test_permutation_valid_pvalues(self, torch_backend, test_df):
+        """GPU permutation_test with M>0 produces valid p-values."""
+        result = torch_backend.permutation_test(
+            test_df,
+            sender=["A", "B", "C"], receiver=["A", "B", "C"],
+            lig_genes=["lig1"], lig_groups=[1], lig_coeffs=[1.0],
+            rec_genes=["rec1"], rec_groups=[1], rec_coeffs=[1.0],
+            M=50, fdr=0.05, seed=42,
+        )
+        assert np.all(result["pvalue"] >= 0)
+        assert np.all(result["pvalue"] <= 1)
+        # net should be <= net0 element-wise (FDR filtering only zeroes out)
+        assert np.all(result["net"] <= result["net0"] + 1e-15)
+
+    def test_m_zero_gpu_cpu_identical(self, np_backend, torch_backend, test_df):
+        """M=0 results are bit-identical between CPU and GPU backends."""
+        kwargs = dict(
+            sender=["A", "B", "C"], receiver=["A", "B", "C"],
+            lig_genes=["lig1", "lig2"], lig_groups=[1, 2], lig_coeffs=[1.0, 1.0],
+            rec_genes=["rec1"], rec_groups=[1], rec_coeffs=[1.0],
+            M=0, fdr=0.05,
+        )
+        np_res = np_backend.permutation_test(test_df, **kwargs)
+        torch_res = torch_backend.permutation_test(test_df, **kwargs)
+        np.testing.assert_allclose(torch_res["net"], np_res["net"], atol=1e-12)
+        np.testing.assert_allclose(torch_res["net0"], np_res["net0"], atol=1e-12)
+        np.testing.assert_array_equal(
+            np.isnan(torch_res["pvalue"]), np.isnan(np_res["pvalue"])
+        )
+
+    def test_permutation_cellchat_valid(self, torch_backend, test_df):
+        """CellChat method with permutations produces valid structure."""
+        result = torch_backend.permutation_test(
+            test_df,
+            sender=["A", "B", "C"], receiver=["A", "B", "C"],
+            lig_genes=["lig1"], lig_groups=[1], lig_coeffs=[1.0],
+            rec_genes=["rec1"], rec_groups=[1], rec_coeffs=[1.0],
+            M=20, fdr=0.05, method="CellChat", K=0.5, seed=123,
+        )
+        assert result["pvalue"].shape == (3, 3)
+        assert np.all(result["pvalue"] >= 0)
+        assert np.all(result["pvalue"] <= 1)
+
+    def test_permutation_cellphonedb_valid(self, torch_backend, test_df):
+        """CellPhoneDB method with permutations produces valid structure."""
+        result = torch_backend.permutation_test(
+            test_df,
+            sender=["A", "B", "C"], receiver=["A", "B", "C"],
+            lig_genes=["lig1"], lig_groups=[1], lig_coeffs=[1.0],
+            rec_genes=["rec1"], rec_groups=[1], rec_coeffs=[1.0],
+            M=20, fdr=0.05, method="CellPhoneDB", seed=123,
+        )
+        assert result["pvalue"].shape == (3, 3)
+        assert np.all(result["pvalue"] >= 0)
+        assert np.all(result["pvalue"] <= 1)
+
+
+# ------------------------------------------------------------------
+# Device parsing
+# ------------------------------------------------------------------
+
+
+class TestDeviceParsing:
+    def test_single_cuda_device(self):
+        b = TorchBackend(device="cuda:0")
+        assert len(b.devices) == 1
+        assert b.device == torch.device("cuda:0")
+
+    def test_auto_detect_all_gpus(self):
+        b = TorchBackend(device="cuda")
+        assert len(b.devices) == torch.cuda.device_count()
+
+    @pytest.mark.skipif(
+        torch.cuda.device_count() < 2,
+        reason="Need at least 2 GPUs for explicit multi-GPU test",
+    )
+    def test_explicit_device_list(self):
+        b = TorchBackend(device=["cuda:0", "cuda:1"])
+        assert len(b.devices) == 2
+        assert b.devices[0] == torch.device("cuda:0")
+        assert b.devices[1] == torch.device("cuda:1")
+
+
+# ------------------------------------------------------------------
+# Multi-GPU tests
+# ------------------------------------------------------------------
+
+
+class TestMultiGPU:
+    @pytest.mark.skipif(
+        torch.cuda.device_count() < 2,
+        reason="Need at least 2 GPUs for multi-GPU test",
+    )
+    def test_multi_gpu_m_zero_matches_single(self, test_df):
+        """Multi-GPU M=0 produces identical results as single-GPU."""
+        single = TorchBackend(device="cuda:0")
+        multi = TorchBackend(device=["cuda:0", "cuda:1"])
+        kwargs = dict(
+            sender=["A", "B", "C"], receiver=["A", "B", "C"],
+            lig_genes=["lig1"], lig_groups=[1], lig_coeffs=[1.0],
+            rec_genes=["rec1"], rec_groups=[1], rec_coeffs=[1.0],
+            M=0, fdr=0.05,
+        )
+        s_res = single.permutation_test(test_df, **kwargs)
+        m_res = multi.permutation_test(test_df, **kwargs)
+        np.testing.assert_allclose(m_res["net"], s_res["net"], atol=1e-12)
+        np.testing.assert_allclose(m_res["net0"], s_res["net0"], atol=1e-12)
+
+    @pytest.mark.skipif(
+        torch.cuda.device_count() < 2,
+        reason="Need at least 2 GPUs for multi-GPU test",
+    )
+    def test_multi_gpu_permutation_valid(self, test_df):
+        """Multi-GPU permutation produces valid p-values."""
+        multi = TorchBackend(device=["cuda:0", "cuda:1"])
+        result = multi.permutation_test(
+            test_df,
+            sender=["A", "B", "C"], receiver=["A", "B", "C"],
+            lig_genes=["lig1"], lig_groups=[1], lig_coeffs=[1.0],
+            rec_genes=["rec1"], rec_groups=[1], rec_coeffs=[1.0],
+            M=50, fdr=0.05, seed=42,
+        )
+        assert np.all(result["pvalue"] >= 0)
+        assert np.all(result["pvalue"] <= 1)
+        assert np.all(result["net"] <= result["net0"] + 1e-15)

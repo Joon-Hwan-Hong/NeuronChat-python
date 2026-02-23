@@ -5,15 +5,21 @@ from __future__ import annotations
 from neuronchat.backends.base import ComputeBackend
 
 
-def get_backend(device: str = "cpu") -> ComputeBackend:
+def get_backend(device: str | list[str] = "cpu") -> ComputeBackend:
     """Create a compute backend.
 
     Parameters
     ----------
-    device : str
-        'cpu' for NumPy backend, 'cuda' or 'cuda:N' for PyTorch GPU backend.
+    device : str | list[str]
+        ``'cpu'`` for NumPy backend, ``'cuda'`` (auto-detect all GPUs),
+        ``'cuda:N'`` (single GPU), or a list of CUDA device strings
+        (explicit multi-GPU) for PyTorch GPU backend.
     """
-    if device == "cpu":
+    if isinstance(device, list):
+        from neuronchat.backends.torch_backend import TorchBackend
+
+        return TorchBackend(device=device)
+    elif device == "cpu":
         from neuronchat.backends.numpy_backend import NumpyBackend
 
         return NumpyBackend()
@@ -22,4 +28,7 @@ def get_backend(device: str = "cpu") -> ComputeBackend:
 
         return TorchBackend(device=device)
     else:
-        raise ValueError(f"Unknown device: '{device}'. Choose 'cpu' or 'cuda'.")
+        raise ValueError(
+            f"Unknown device: '{device}'. "
+            "Choose 'cpu', 'cuda', 'cuda:N', or a list of CUDA devices."
+        )

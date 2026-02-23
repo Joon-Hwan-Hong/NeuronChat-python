@@ -100,7 +100,7 @@ def run_neuronchat(
     mean_method: str | None = None,
     strict: int = 1,
     n_jobs: int = 4,
-    device: str = "cpu",
+    device: str | list[str] = "cpu",
     seed: int | None = None,
 ) -> NeuronChat:
     """Run NeuronChat communication analysis.
@@ -125,8 +125,10 @@ def run_neuronchat(
         1: require all gene groups present. 0: require any.
     n_jobs : int
         Number of parallel workers (CPU backend only).
-    device : str
-        'cpu' or 'cuda'.
+    device : str | list[str]
+        ``'cpu'`` for NumPy backend, ``'cuda'`` (auto-detect all GPUs),
+        ``'cuda:N'`` (single GPU), or ``['cuda:0', 'cuda:1']``
+        (explicit multi-GPU) for PyTorch GPU backend.
     seed : int | None
         Random seed for reproducible permutation tests. Each interaction
         receives a deterministic per-interaction seed derived from this
@@ -155,7 +157,7 @@ def run_neuronchat(
     entries = list(obj.db.values())
 
     # Determine parallelism
-    effective_jobs = n_jobs if device == "cpu" else 1
+    effective_jobs = n_jobs if (isinstance(device, str) and device == "cpu") else 1
 
     # Derive per-interaction seeds for reproducibility with parallel execution.
     # Each interaction gets seed + i so results are deterministic regardless
