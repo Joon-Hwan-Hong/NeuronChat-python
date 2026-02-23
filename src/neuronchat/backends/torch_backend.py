@@ -45,7 +45,7 @@ class TorchBackend(ComputeBackend):
     def permutation_test(self, df, sender, receiver, lig_genes, lig_groups,
                          lig_coeffs, rec_genes, rec_groups, rec_coeffs,
                          M=100, fdr=0.05, method=None, K=0.5,
-                         mean_method=None):
+                         mean_method=None, seed=None):
         # Compute observed on CPU
         obs = self._cpu.cal_prob_mtx(
             df, sender, receiver, lig_genes, lig_groups, lig_coeffs,
@@ -68,8 +68,7 @@ class TorchBackend(ComputeBackend):
                 "target_abundance": obs["receptor_score"],
             }
 
-        # Move observed to GPU
-        prob_mtx_gpu = torch.tensor(prob_mtx, dtype=torch.float64, device=self.device)
+        rng = np.random.default_rng(seed)
 
         original_labels = df["cell_subclass"].values.copy()
         sender_mask = np.isin(original_labels, sender)
@@ -78,27 +77,36 @@ class TorchBackend(ComputeBackend):
         n_sender = len(sender)
         n_receiver = len(receiver)
 
-        # Run M permutations, batching the comparison on GPU
-        count_gpu = torch.zeros(
-            (n_sender, n_receiver), dtype=torch.float64, device=self.device
-        )
+        # Pre-compute all M permuted prob matrices on CPU, then batch the
+        # comparison on GPU. This reduces M individual GPU transfers to one
+        # batched transfer and a single vectorized comparison.
+        perm_matrices = np.empty((M, n_sender, n_receiver), dtype=np.float64)
+
+        # Reuse a single DataFrame copy across permutations (cal_prob_mtx
+        # only reads df, never mutates it).
+        df_j = df.copy()
 
         for j in range(M):
             labels_j = original_labels.copy()
-            labels_j[sender_mask] = np.random.permutation(original_labels[sender_mask])
-            labels_j[receiver_mask] = np.random.permutation(original_labels[receiver_mask])
+            labels_j[sender_mask] = rng.permutation(original_labels[sender_mask])
+            labels_j[receiver_mask] = rng.permutation(original_labels[receiver_mask])
 
-            df_j = df.copy()
             df_j["cell_subclass"] = labels_j
 
             perm_result = self._cpu.cal_prob_mtx(
                 df_j, sender, receiver, lig_genes, lig_groups, lig_coeffs,
                 rec_genes, rec_groups, rec_coeffs, method, K, mean_method,
             )
-            perm_gpu = torch.tensor(
-                perm_result["prob_mtx"], dtype=torch.float64, device=self.device
-            )
-            count_gpu += (perm_gpu > prob_mtx_gpu).to(torch.float64)
+            perm_matrices[j] = perm_result["prob_mtx"]
+
+        # Batched GPU comparison: (M, n_sender, n_receiver) > (1, n_sender, n_receiver)
+        prob_mtx_gpu = torch.tensor(
+            prob_mtx, dtype=torch.float64, device=self.device
+        ).unsqueeze(0)
+        perm_gpu = torch.tensor(
+            perm_matrices, dtype=torch.float64, device=self.device
+        )
+        count_gpu = (perm_gpu > prob_mtx_gpu).to(torch.float64).sum(dim=0)
 
         # Move back to CPU
         pvalue = (count_gpu / M).cpu().numpy()

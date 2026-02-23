@@ -82,6 +82,20 @@ class NumpyBackend(ComputeBackend):
         else:
             raise ValueError(f"Unknown method: '{method}'")
 
+        # Validate sender/receiver groups exist in data
+        missing_senders = [s for s in sender if s not in cell_rownames]
+        if missing_senders:
+            raise ValueError(
+                f"Sender groups not found in data: {missing_senders}. "
+                f"Available groups: {cell_rownames}"
+            )
+        missing_receivers = [r for r in receiver if r not in cell_rownames]
+        if missing_receivers:
+            raise ValueError(
+                f"Receiver groups not found in data: {missing_receivers}. "
+                f"Available groups: {cell_rownames}"
+            )
+
         # Sender/receiver subsetting
         sender_idx = [cell_rownames.index(s) for s in sender]
         receiver_idx = [cell_rownames.index(r) for r in receiver]
@@ -143,7 +157,7 @@ class NumpyBackend(ComputeBackend):
     def permutation_test(self, df, sender, receiver, lig_genes, lig_groups,
                          lig_coeffs, rec_genes, rec_groups, rec_coeffs,
                          M=100, fdr=0.05, method=None, K=0.5,
-                         mean_method=None):
+                         mean_method=None, seed=None):
         from neuronchat._utils import bh_fdr_filter
 
         # Compute observed probability matrix
@@ -170,6 +184,8 @@ class NumpyBackend(ComputeBackend):
                 "target_abundance": obs["receptor_score"],
             }
 
+        rng = np.random.default_rng(seed)
+
         n_sender = len(sender)
         n_receiver = len(receiver)
         count = np.zeros((n_sender, n_receiver), dtype=np.float64)
@@ -183,15 +199,19 @@ class NumpyBackend(ComputeBackend):
         # Track which cell pairs are still "alive" (not early-stopped)
         alive = np.ones((n_sender, n_receiver), dtype=bool)
 
+        # Reuse a single DataFrame copy across permutations to avoid M
+        # DataFrame allocations. Only the cell_subclass column changes
+        # between iterations; cal_prob_mtx only reads, never mutates df.
+        df_j = df.copy()
+
         for j in range(M):
-            df_j = df.copy()
             labels_j = original_labels.copy()
 
             # Shuffle sender labels among sender cells (from original labels)
-            labels_j[sender_mask] = np.random.permutation(original_labels[sender_mask])
+            labels_j[sender_mask] = rng.permutation(original_labels[sender_mask])
 
             # Shuffle receiver labels among receiver cells (from original labels)
-            labels_j[receiver_mask] = np.random.permutation(original_labels[receiver_mask])
+            labels_j[receiver_mask] = rng.permutation(original_labels[receiver_mask])
 
             df_j["cell_subclass"] = labels_j
 

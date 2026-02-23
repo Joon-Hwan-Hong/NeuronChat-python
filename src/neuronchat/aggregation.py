@@ -30,6 +30,9 @@ def net_aggregation(
     if method not in _VALID_METHODS:
         raise ValueError(f"Unknown method '{method}'. Choose from: {_VALID_METHODS}")
 
+    if not net:
+        raise ValueError("net dict is empty — no interactions to aggregate")
+
     net_list = list(net.values())
     result = np.zeros_like(net_list[0])
 

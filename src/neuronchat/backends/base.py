@@ -69,6 +69,7 @@ class ComputeBackend(ABC):
         method: str | None = None,
         K: float = 0.5,
         mean_method: str | None = None,
+        seed: int | None = None,
     ) -> dict:
         """Run permutation test for one interaction.
 

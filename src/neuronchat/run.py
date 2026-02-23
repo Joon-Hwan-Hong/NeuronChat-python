@@ -24,6 +24,7 @@ def _process_interaction(
     K,
     method,
     mean_method,
+    seed,
 ):
     """Process a single interaction pair. Called in parallel."""
     lig_genes = entry.lig_contributor
@@ -84,6 +85,7 @@ def _process_interaction(
         method,
         K,
         mean_method,
+        seed,
     )
 
 
@@ -99,6 +101,7 @@ def run_neuronchat(
     strict: int = 1,
     n_jobs: int = 4,
     device: str = "cpu",
+    seed: int | None = None,
 ) -> NeuronChat:
     """Run NeuronChat communication analysis.
 
@@ -124,6 +127,11 @@ def run_neuronchat(
         Number of parallel workers (CPU backend only).
     device : str
         'cpu' or 'cuda'.
+    seed : int | None
+        Random seed for reproducible permutation tests. Each interaction
+        receives a deterministic per-interaction seed derived from this
+        value (seed + interaction_index) to ensure reproducibility with
+        parallel execution. None uses non-deterministic randomness.
 
     Returns
     -------
@@ -149,6 +157,14 @@ def run_neuronchat(
     # Determine parallelism
     effective_jobs = n_jobs if device == "cpu" else 1
 
+    # Derive per-interaction seeds for reproducibility with parallel execution.
+    # Each interaction gets seed + i so results are deterministic regardless
+    # of joblib worker assignment order.
+    interaction_seeds = (
+        [seed + i for i in range(len(entries))] if seed is not None else
+        [None] * len(entries)
+    )
+
     results = Parallel(n_jobs=effective_jobs)(
         delayed(_process_interaction)(
             backend,
@@ -163,8 +179,9 @@ def run_neuronchat(
             K,
             method,
             mean_method,
+            i_seed,
         )
-        for entry in entries
+        for entry, i_seed in zip(entries, interaction_seeds)
     )
 
     # Collect results

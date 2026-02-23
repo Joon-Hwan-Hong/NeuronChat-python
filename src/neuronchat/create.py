@@ -62,9 +62,9 @@ def create_neuronchat(
     else:
         data_matrix = adata.X
 
-    # Get gene indices
-    var_names_list = list(adata.var_names)
-    gene_idx = [var_names_list.index(g) for g in signaling_genes_sorted]
+    # Get gene indices (O(1) lookup via dict instead of O(n) list.index)
+    var_name_to_idx = {name: i for i, name in enumerate(adata.var_names)}
+    gene_idx = [var_name_to_idx[g] for g in signaling_genes_sorted]
 
     if scipy.sparse.issparse(data_matrix):
         sig_values = data_matrix[:, gene_idx].toarray()
@@ -136,7 +136,9 @@ def merge_neuronchat(
     if len(names) != len(objects):
         raise ValueError("Length of names must match length of objects")
 
-    # Handle cell name collisions
+    # Handle cell name collisions.
+    # NOTE: cell_prefix=True mutates the input objects' data_signaling index,
+    # faithful to R's mergeNeuronChat which also mutates input objects in-place.
     if cell_prefix:
         for i, (obj, name) in enumerate(zip(objects, names)):
             new_index = [f"{c}_{name}" for c in obj.data_signaling.index]
@@ -170,9 +172,18 @@ def merge_neuronchat(
         dataset_labels.extend([name] * len(obj.meta))
     meta_joint["datasets"] = pd.Categorical(dataset_labels, categories=names)
 
-    # Merge signaling data
+    # Merge signaling data — use intersection of gene columns across objects,
+    # matching R which filters through genes.use (intersection of all @data rownames)
+    # before deriving data.signaling.joint.
+    gene_cols_sets = [
+        set(obj.data_signaling.columns) - {"cell_subclass"}
+        for obj in objects
+    ]
+    common_gene_cols = sorted(
+        gene_cols_sets[0].intersection(*gene_cols_sets[1:])
+    )
     data_sig_joint = pd.concat(
-        [obj.data_signaling for obj in objects],
+        [obj.data_signaling[common_gene_cols + ["cell_subclass"]] for obj in objects],
         axis=0,
     )
 
@@ -187,8 +198,33 @@ def merge_neuronchat(
     idents_joint = pd.Categorical(idents_list, categories=idents_levels)
     idents_merged["joint"] = idents_joint
 
-    # Data matrix (use signaling data for merged)
-    data_joint = data_sig_joint.drop(columns=["cell_subclass"]).values.T
+    # Data matrix
+    if merge_data:
+        # Merge full data matrices (cells x genes) across objects.
+        # R uses rowname-based intersection; Python requires matching gene dimension
+        # since NeuronChat.data doesn't carry gene names.
+        gene_dims = set()
+        for obj in objects:
+            if scipy.sparse.issparse(obj.data):
+                gene_dims.add(obj.data.shape[1])
+            elif obj.data.ndim == 2:
+                gene_dims.add(obj.data.shape[1])
+            else:
+                gene_dims.add(obj.data.shape[0])
+        if len(gene_dims) != 1:
+            raise ValueError(
+                f"Cannot merge full data matrices: gene dimensions differ "
+                f"{sorted(gene_dims)}. All objects must have the same genes "
+                "when merge_data=True."
+            )
+        if scipy.sparse.issparse(objects[0].data):
+            data_joint = scipy.sparse.vstack([obj.data for obj in objects])
+        else:
+            data_joint = np.vstack([obj.data for obj in objects])
+    else:
+        # When merge_data=False, R omits the data slot entirely. We store
+        # transposed signaling data as a minimal stand-in (genes x cells).
+        data_joint = data_sig_joint.drop(columns=["cell_subclass"]).values.T
 
     return NeuronChat(
         data=data_joint,

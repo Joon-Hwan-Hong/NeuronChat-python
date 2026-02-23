@@ -113,9 +113,17 @@ def update_interaction_db(
     if lig_contributor_group is None:
         lig_contributor_group = [1] * len(lig_contributor)
         lig_contributor_coeff = [1.0]
+    elif lig_contributor_coeff is None:
+        raise ValueError(
+            "lig_contributor_coeff must be provided when lig_contributor_group is specified"
+        )
     if receptor_subunit_group is None:
         receptor_subunit_group = [1] * len(receptor_subunit)
         receptor_subunit_coeff = [1.0]
+    elif receptor_subunit_coeff is None:
+        raise ValueError(
+            "receptor_subunit_coeff must be provided when receptor_subunit_group is specified"
+        )
 
     if len(lig_contributor_group) != len(lig_contributor):
         raise ValueError(

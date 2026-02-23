@@ -75,6 +75,7 @@ class TestUpdateInteractionDb:
                 lig_contributor=["A", "B"],
                 receptor_subunit=["C"],
                 lig_contributor_group=[1],
+                lig_contributor_coeff=[1.0],
             )
 
     def test_coeff_length_mismatch_raises(self):
