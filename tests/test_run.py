@@ -96,6 +96,11 @@ class TestRunNeuronChat:
         assert result.net is not None
         assert len(result.net) == len(result.db)
 
+    def test_unsupported_mean_method_raises(self, small_obj):
+        """Unsupported mean_method values should raise ValueError."""
+        with pytest.raises(ValueError, match="Unknown mean_method"):
+            run_neuronchat(small_obj, M=0, mean_method="median", n_jobs=1)
+
     def test_keep_data_false(self):
         """run_neuronchat works with keep_data=False objects."""
         np.random.seed(42)

@@ -111,3 +111,26 @@ class TestCreateNeuronChat:
             mock_adata, db="mouse", group_by="cell_type", keep_data=False
         )
         assert obj.data is None
+
+    def test_no_signaling_gene_overlap_raises(self):
+        """Custom DB with no matching genes should raise ValueError."""
+        from neuronchat.core import InteractionEntry
+        adata = anndata.AnnData(
+            X=np.random.rand(5, 3),
+            obs=pd.DataFrame({"cell_type": ["A"] * 5}, index=[f"c{i}" for i in range(5)]),
+            var=pd.DataFrame(index=["GeneX", "GeneY", "GeneZ"]),
+        )
+        custom_db = {
+            "pair1": InteractionEntry(
+                lig_contributor=["NoMatch1"],
+                receptor_subunit=["NoMatch2"],
+                lig_contributor_group=[1],
+                lig_contributor_coeff=[1.0],
+                receptor_subunit_group=[1],
+                receptor_subunit_coeff=[1.0],
+                interaction_type="test",
+                ligand_type="test",
+            )
+        }
+        with pytest.raises(ValueError, match="No signaling genes"):
+            create_neuronchat(adata, db=custom_db, group_by="cell_type")

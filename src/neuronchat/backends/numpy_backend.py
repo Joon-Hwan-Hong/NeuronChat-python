@@ -11,6 +11,12 @@ class NumpyBackend(ComputeBackend):
     """CPU compute backend using NumPy."""
 
     def cal_expr_by_group(self, df, gene_used, mean_method=None):
+        if mean_method is not None and mean_method != "mean":
+            raise ValueError(
+                f"Unknown mean_method: '{mean_method}'. "
+                "Supported values: None (quantile-weighted) or 'mean'."
+            )
+
         groups_sorted = sorted(df["cell_subclass"].unique())
         n_groups = len(groups_sorted)
         n_genes = len(gene_used)

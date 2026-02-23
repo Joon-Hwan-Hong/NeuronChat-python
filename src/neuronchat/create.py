@@ -28,7 +28,11 @@ def create_neuronchat(
     db : str or dict
         'mouse', 'human', or a custom dict of InteractionEntry.
     group_by : str
-        Column name in adata.obs for cell group labels.
+        Column name in adata.obs for cell group labels. Unlike R's
+        createNeuronChat (which defaults group.by=NULL → a single group
+        "labels"), this parameter requires an explicit obs column because
+        AnnData metadata is always column-based and a single-group default
+        is not useful for cell-cell communication inference.
     layer : str | None
         Layer to use. None uses adata.X.
     keep_data : bool
@@ -61,6 +65,14 @@ def create_neuronchat(
     available_genes = set(adata.var_names)
     signaling_genes_sorted = sorted(signaling_genes & available_genes)
 
+    if len(signaling_genes_sorted) == 0:
+        raise ValueError(
+            "No signaling genes from the interaction database overlap with "
+            "the data's var_names. Check that gene names match the database "
+            f"(database has {len(signaling_genes)} genes, data has "
+            f"{len(available_genes)} genes, 0 in common)."
+        )
+
     # Extract expression matrix
     if layer is not None:
         data_matrix = adata.layers[layer]
@@ -78,7 +90,11 @@ def create_neuronchat(
 
     sig_values = sig_values.astype(np.float64)
 
-    # Normalize to [0, 1]
+    # Normalize to [0, 1].
+    # R (line 94) always divides: data.signaling/max(data.signaling), which
+    # produces NaN for all-zero input (0/0). We intentionally guard against
+    # this: zeros remain zeros, giving correct zero probability matrices
+    # downstream rather than NaN propagation.
     max_val = sig_values.max()
     if max_val > 0:
         sig_values = sig_values / max_val
@@ -284,6 +300,13 @@ def merge_neuronchat(
         [obj.meta[list(meta_cols)] for obj in objects],
         axis=0,
     )
+
+    # Align meta index with (possibly prefixed) cell names.
+    # R lines 181-185: reassigns rownames(meta.joint) <- cell.names when they
+    # differ (which always happens with cell.prefix=TRUE).
+    all_cell_names = [c for names_list in cell_names_per_obj for c in names_list]
+    meta_joint.index = all_cell_names
+
     dataset_labels = []
     for obj, name in zip(objects, names):
         dataset_labels.extend([name] * len(obj.meta))

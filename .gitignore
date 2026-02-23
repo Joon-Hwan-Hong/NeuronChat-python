@@ -10,3 +10,6 @@ __pycache__/
 dist/
 build/
 .venv/
+
+# Data files (too large for git)
+*.h5ad

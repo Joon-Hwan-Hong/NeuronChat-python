@@ -63,6 +63,15 @@ class TestMergeNeuronChat:
         assert obj1.data_signaling.index.tolist() == original_index_1
         assert obj2.data_signaling.index.tolist() == original_index_2
 
+    def test_cell_prefix_aligns_meta_index(self):
+        """cell_prefix=True should rewrite meta.index to match data_signaling."""
+        obj1 = _make_obj(1, "same")
+        obj2 = _make_obj(2, "same")
+        merged = merge_neuronchat(
+            [obj1, obj2], names=["d1", "d2"], cell_prefix=True
+        )
+        assert merged.meta.index.tolist() == merged.data_signaling.index.tolist()
+
     def test_default_names(self):
         obj1 = _make_obj(1, "a")
         obj2 = _make_obj(2, "b")
