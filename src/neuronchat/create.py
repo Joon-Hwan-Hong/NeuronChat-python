@@ -172,9 +172,12 @@ def merge_neuronchat(
         dataset_labels.extend([name] * len(obj.meta))
     meta_joint["datasets"] = pd.Categorical(dataset_labels, categories=names)
 
-    # Merge signaling data — use intersection of gene columns across objects,
-    # matching R which filters through genes.use (intersection of all @data rownames)
-    # before deriving data.signaling.joint.
+    # Merge signaling data — use intersection of gene columns across objects.
+    # NOTE: R's mergeNeuronChat takes the UNION of signaling genes and re-derives
+    # data.signaling.joint from the merged raw @data matrix. We use intersection
+    # because the Python port stores pre-normalized data_signaling and does not
+    # re-derive from raw data. In practice, objects from the same species/DB
+    # have identical gene sets, so the result is equivalent.
     gene_cols_sets = [
         set(obj.data_signaling.columns) - {"cell_subclass"}
         for obj in objects

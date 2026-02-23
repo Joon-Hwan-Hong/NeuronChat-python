@@ -81,3 +81,17 @@ class TestRunNeuronChat:
             np.testing.assert_array_equal(
                 result_seq.net[name], result_par.net[name]
             )
+
+    def test_seed_reproducibility(self, small_obj):
+        """Same seed with M>0 produces identical results."""
+        r1 = run_neuronchat(small_obj, M=20, seed=42, n_jobs=1)
+        r2 = run_neuronchat(small_obj, M=20, seed=42, n_jobs=1)
+        for name in r1.net:
+            np.testing.assert_array_equal(r1.net[name], r2.net[name])
+            np.testing.assert_array_equal(r1.pvalue[name], r2.pvalue[name])
+
+    def test_mean_method(self, small_obj):
+        """Smoke test with mean_method='mean'."""
+        result = run_neuronchat(small_obj, M=0, mean_method="mean", n_jobs=1)
+        assert result.net is not None
+        assert len(result.net) == len(result.db)

@@ -13,11 +13,17 @@ from neuronchat.backends.base import ComputeBackend
 class TorchBackend(ComputeBackend):
     """GPU compute backend using PyTorch.
 
-    Uses GPU for the permutation test inner loop (batched matmul).
-    cal_expr_by_group and cal_prob_mtx use CPU computation since they're
-    called once per interaction and are not the bottleneck.
-    The GPU acceleration is in permutation_test where M permutations
-    are batched as a single tensor operation.
+    cal_expr_by_group and cal_prob_mtx delegate to the CPU NumpyBackend.
+
+    permutation_test computes each of the M permuted probability matrices
+    on CPU (via NumpyBackend.cal_prob_mtx), then transfers all M matrices
+    to GPU in a single batch for the final comparison and p-value
+    computation. The GPU is used for the batched element-wise comparison
+    (M x n_sender x n_receiver) rather than M individual comparisons.
+
+    NOTE: A future optimization could batch the full group-expression
+    computation on GPU as a single (M x n_groups x n_genes) tensor
+    operation, which would provide substantially more GPU speedup.
     """
 
     def __init__(self, device: str = "cuda"):

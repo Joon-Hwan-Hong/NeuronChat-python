@@ -27,6 +27,8 @@ def _entry_from_dict(d: dict[str, Any]) -> InteractionEntry:
         lig_contributor_coeff=[float(x) for x in d["lig_contributor_coeff"]],
         receptor_subunit_group=d["receptor_subunit_group"],
         receptor_subunit_coeff=[float(x) for x in d["receptor_subunit_coeff"]],
+        # interaction_type and ligand_type are scalars in R but become
+        # single-element lists in JSON due to R's toJSON(auto_unbox=FALSE)
         interaction_type=_unwrap_scalar(d["interaction_type"]),
         ligand_type=_unwrap_scalar(d["ligand_type"]),
     )
@@ -57,13 +59,9 @@ def load_db(species: str) -> dict[str, InteractionEntry]:
         with open(path) as f:
             raw = json.load(f)
 
-    # De-duplicate (keep first) and sort by name
-    seen: set[str] = set()
-    db: dict[str, InteractionEntry] = {}
-    for name in sorted(raw.keys()):
-        if name not in seen:
-            seen.add(name)
-            db[name] = _entry_from_dict(raw[name])
+    # Sort by name (JSON keys are already unique; R needed dedup because R
+    # allows duplicate list names, but Python dicts do not)
+    db = {name: _entry_from_dict(raw[name]) for name in sorted(raw.keys())}
 
     return db
 

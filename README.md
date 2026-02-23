@@ -7,13 +7,13 @@ This port covers the core computational pipeline (`create_neuronchat`, `run_neur
 ## Installation
 
 ```bash
-pip install -e .
+uv pip install -e .
 
 # With GPU support (PyTorch/CUDA):
-pip install -e ".[gpu]"
+uv pip install -e ".[gpu]"
 
 # With dev dependencies (pytest, pyreadr):
-pip install -e ".[dev]"
+uv pip install -e ".[dev]"
 ```
 
 Requires Python >= 3.12.
