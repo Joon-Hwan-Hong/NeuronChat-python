@@ -95,3 +95,22 @@ class TestRunNeuronChat:
         result = run_neuronchat(small_obj, M=0, mean_method="mean", n_jobs=1)
         assert result.net is not None
         assert len(result.net) == len(result.db)
+
+    def test_keep_data_false(self):
+        """run_neuronchat works with keep_data=False objects."""
+        np.random.seed(42)
+        gene_names = ["Vip", "Vipr1", "Npy", "Npy1r"]
+        X = np.random.rand(20, len(gene_names))
+        obs = pd.DataFrame(
+            {"cell_type": (["Exc"] * 10 + ["Inh"] * 10)},
+            index=[f"c{i}" for i in range(20)],
+        )
+        var = pd.DataFrame(index=gene_names)
+        adata = anndata.AnnData(X=X, obs=obs, var=var)
+        obj = create_neuronchat(
+            adata, db="mouse", group_by="cell_type", keep_data=False
+        )
+        assert obj.data is None
+        result = run_neuronchat(obj, M=0, n_jobs=1)
+        assert result.net is not None
+        assert len(result.net) == len(result.db)

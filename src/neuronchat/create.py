@@ -17,6 +17,7 @@ def create_neuronchat(
     db: str | dict[str, InteractionEntry] = "mouse",
     group_by: str = "cell_type",
     layer: str | None = None,
+    keep_data: bool = True,
 ) -> NeuronChat:
     """Create a NeuronChat object from an AnnData object.
 
@@ -30,6 +31,10 @@ def create_neuronchat(
         Column name in adata.obs for cell group labels.
     layer : str | None
         Layer to use. None uses adata.X.
+    keep_data : bool
+        Whether to store the full expression matrix. Only needed for
+        merge_neuronchat with merge_data=True. Set to False to save
+        memory on large datasets.
 
     Returns
     -------
@@ -90,11 +95,14 @@ def create_neuronchat(
     group_labels = adata.obs[group_by].values
     idents = pd.Categorical(group_labels)
 
-    # Store full data matrix
-    if scipy.sparse.issparse(data_matrix):
-        data = data_matrix.copy()
+    # Store full data matrix (only if requested)
+    if keep_data:
+        if scipy.sparse.issparse(data_matrix):
+            data = data_matrix.copy()
+        else:
+            data = np.array(data_matrix, dtype=np.float64)
     else:
-        data = np.array(data_matrix, dtype=np.float64)
+        data = None
 
     return NeuronChat(
         data=data,
@@ -206,6 +214,13 @@ def merge_neuronchat(
         # Merge full data matrices (cells x genes) across objects.
         # R uses rowname-based intersection; Python requires matching gene dimension
         # since NeuronChat.data doesn't carry gene names.
+        missing = [i for i, obj in enumerate(objects) if obj.data is None]
+        if missing:
+            raise ValueError(
+                f"merge_data=True but objects at indices {missing} have no "
+                "data matrix (created with keep_data=False). Recreate them "
+                "with keep_data=True to use merge_data=True."
+            )
         gene_dims = set()
         for obj in objects:
             if scipy.sparse.issparse(obj.data):

@@ -32,7 +32,7 @@ class NeuronChat:
     """
 
     # Required at creation
-    data: np.ndarray | scipy.sparse.spmatrix
+    data: np.ndarray | scipy.sparse.spmatrix | None
     data_signaling: pd.DataFrame
     meta: pd.DataFrame
     idents: pd.Categorical
