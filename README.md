@@ -37,9 +37,39 @@ obj = run_neuronchat(obj, M=100, n_jobs=4)
 agg = net_aggregation(obj.net, method="weight")
 ```
 
+## Architecture
+
+```
+src/neuronchat/
+├── __init__.py              # Public API exports
+├── core.py                  # NeuronChat and InteractionEntry dataclasses
+├── create.py                # create_neuronchat, merge_neuronchat
+├── run.py                   # run_neuronchat (joblib parallelism across interactions)
+├── aggregation.py           # net_aggregation (5 methods)
+├── database.py              # load_db, update_interaction_db
+├── io.py                    # save_h5, load_h5, to_adata
+├── _utils.py                # BH-FDR correction
+├── data/
+│   ├── interactionDB_mouse.json   # 183 interactions
+│   └── interactionDB_human.json   # 190 interactions
+└── backends/
+    ├── __init__.py           # get_backend() factory
+    ├── base.py               # ComputeBackend ABC
+    ├── numpy_backend.py      # CPU: expression, probability, permutation test
+    └── torch_backend.py      # GPU: batched permutation comparison on CUDA
+```
+
+**Data flow:**
+
+1. `create_neuronchat` — AnnData + interaction DB -> `NeuronChat` object (normalized signaling genes, cell group labels)
+2. `run_neuronchat` — for each interaction, compute sender/receiver probability matrix via the selected backend, optionally run permutation test with BH-FDR filtering. Interactions are parallelized across CPU cores via joblib.
+3. `net_aggregation` — collapse per-interaction network matrices into a single summary matrix
+
+**Backend strategy pattern:** `run_neuronchat(device="cpu")` uses `NumpyBackend`; `device="cuda"` uses `TorchBackend` which delegates single-shot computations to CPU and batches the permutation comparison (M x n_sender x n_receiver) on GPU.
+
 ## API Reference
 
-### `create_neuronchat(adata, db="mouse", group_by="cell_type", layer=None)`
+### `create_neuronchat(adata, db="mouse", group_by="cell_type", layer=None, keep_data=True)`
 
 Creates a `NeuronChat` object from an AnnData object.
 
@@ -47,6 +77,7 @@ Creates a `NeuronChat` object from an AnnData object.
 - **db** — `"mouse"`, `"human"`, or a custom `dict` of `InteractionEntry` objects
 - **group_by** — column in `adata.obs` for cell group labels
 - **layer** — `None` for `adata.X`, or a key in `adata.layers`
+- **keep_data** — store the full expression matrix (default `True`). Set to `False` to save memory on large datasets; only needed for `merge_neuronchat` with `merge_data=True`
 
 ### `run_neuronchat(obj, M=100, fdr=0.05, method=None, K=0.5, sender=None, receiver=None, strict=1, n_jobs=4, device="cpu", mean_method=None)`
 
@@ -58,6 +89,19 @@ Runs communication inference for all interactions in the database.
 - **sender/receiver** — subsets of cell groups (default: all groups)
 - **n_jobs** — CPU parallelism across interactions (ignored when `device="cuda"`)
 - **device** — `"cpu"` or `"cuda"` for GPU-accelerated permutation testing
+- **seed** — random seed for reproducible permutation tests
+
+**Output fields** populated on the returned `NeuronChat` object:
+
+| Field | Shape | Description |
+|---|---|---|
+| `net` | dict: name -> (n_sender, n_receiver) | Probability matrices filtered by BH-FDR |
+| `net0` | dict: name -> (n_sender, n_receiver) | Unfiltered observed probability matrices |
+| `pvalue` | dict: name -> (n_sender, n_receiver) | Permutation p-values |
+| `fc` | (n_interactions,) | Fold-change per interaction |
+| `info` | (n_interactions,) | Sum of each filtered net matrix |
+| `ligand_abundance` | (n_groups, n_interactions) | Per-group ligand expression scores |
+| `target_abundance` | (n_groups, n_interactions) | Per-group receptor expression scores |
 
 ### `net_aggregation(net, method="weight", cut_off=0.05)`
 
@@ -73,12 +117,33 @@ Adds a custom interaction entry to the database.
 
 Merges multiple `NeuronChat` objects for comparative analysis.
 
+### Saving and Loading Results
+
+```python
+from neuronchat import save_h5, load_h5, to_adata
+
+# Save to standalone HDF5 file (default)
+save_h5(obj, "results/neuronchat_results.h5")
+
+# Load back
+results = load_h5("results/neuronchat_results.h5")
+# results["net"], results["pvalue"], results["fc"], etc.
+
+# Or write into an AnnData object (stored in adata.uns["neuronchat"])
+to_adata(obj, adata)
+adata.write("my_data.h5ad")  # results persist in .h5ad
+```
+
+- `save_h5(obj, path)` — saves results to a cross-platform HDF5 file (readable from R via `rhdf5`)
+- `load_h5(path)` — loads results back as a dict of numpy arrays
+- `to_adata(obj, adata)` — writes results into `adata.uns["neuronchat"]` for scanpy/AnnData integration
+
 ## Interaction Databases
 
 Bundled databases for mouse (183 interactions) and human (190 interactions) are included as JSON. These were converted from the original R package `.rda` files using `scripts/convert_rda_to_json.py`.
 
 ## Dependencies
 
-**Required:** numpy, scipy, pandas, anndata, joblib
+**Required:** numpy, scipy, pandas, anndata, h5py, joblib
 
 **Optional:** torch (GPU backend)
